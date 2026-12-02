@@ -239,7 +239,10 @@ export function stamp(oldText, newText, today) {
 
 export function skillLabels(html) {
   const labels = new Map();
-  for (const m of html.matchAll(/<li data-skill="([^"]+)"[^>]*>([^<]+)<\/li>/g)) labels.set(m[1], m[2].trim());
+  // A chip can hold markup (the bracketed note is a span), so its label is the text without tags.
+  for (const m of html.matchAll(/<li data-skill="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)) {
+    labels.set(m[1], m[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+  }
   return labels;
 }
 
