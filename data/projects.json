@@ -34,7 +34,7 @@
       "status": "planned",
       "tagline": "Private document AI that runs locally: field extraction, expiry reminders and cited answers, on a LoRA-fine-tuned open-weight model.",
       "summary": "Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM.",
-      "story": "Next on my list. Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM. I'm planning a vault that pulls out the key fields, reminds you before things expire and answers questions with citations, running locally on a small open-weight model I'll fine-tune with LoRA.",
+      "story": "Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM. I'm building a vault that runs on my Mac: it files them from one inbox, pulls out the key fields, reminds me before things expire and answers questions with citations.",
       "measures": "Field-level F1, fine-tuned model vs Gemini Flash",
       "skills": ["finetune", "openweight", "rag", "citations", "structured", "fastapi", "docker", "frontend"]
     }
