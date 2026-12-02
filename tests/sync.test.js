@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { collect, offlineFetcher, renderSite, renderReadme, stamp, setSection, liveFetcher, unbackedNumbers } from "../scripts/sync.mjs";
+import { collect, offlineFetcher, renderSite, renderReadme, stamp, setSection, liveFetcher, unbackedNumbers, skillLabels } from "../scripts/sync.mjs";
 
 const config = JSON.parse(await readFile(new URL("../data/projects.json", import.meta.url), "utf8"));
 const site = await readFile(new URL("../index.html", import.meta.url), "utf8");
@@ -160,4 +160,15 @@ test("a case study in the repo is linked from the site entry and the README", as
   assert.doesNotMatch(p3.slice(0, p3.indexOf("</article>")), /entry__links/, "a project that isn't public has no links yet");
   const md = "<!-- sync:projects:start -->\nold\n<!-- sync:projects:end -->\n<!-- sync:stamp:start -->1 Oct 2026<!-- sync:stamp:end -->\n";
   assert.match(renderReadme(md, projects, "2026-11-01"), /\[Why I built it\]\(https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\/blob\/main\/docs\/case-study\.md\)/);
+});
+
+test("a skill chip's label keeps the text of its note", () => {
+  const labels = skillLabels('<li data-skill="observability">LLM observability <span class="skill__note">(Langfuse)</span></li>');
+  assert.equal(labels.get("observability"), "LLM observability (Langfuse)");
+});
+
+test("every skill chip on the page has a label", () => {
+  const ids = [...site.matchAll(/<li data-skill="([^"]+)"/g)].map((m) => m[1]);
+  const labels = skillLabels(site);
+  assert.deepEqual(ids.filter((id) => !labels.get(id)), []);
 });
