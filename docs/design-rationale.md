@@ -85,7 +85,7 @@ Motion shows how something came to be, or answers a press. I went through record
 - **Keyboard:** every control is reachable in reading order with a visible ring. Enter on a number changes the plate, "See this work" moves focus to the piece of work, Escape clears the map.
 - **Slow connection (400ms delay, 50KB a second):** first paint at 3.4 seconds, my name readable 0.6 seconds later, no layout shift.
 - **Failures:** if the dot data doesn't load, or scripts are off, the plates stay as images and every number keeps its note. If GitHub doesn't answer, the page keeps the text from the last sync.
-- **Phones:** every control tapped through on an iPhone 15 and a Galaxy S24 preset (Safari's and Chrome's engines), upright and on its side, with no errors.
+- **Phones:** the main controls (the four numbers, pause, the recipe switch, theme and a skill area) tapped on an iPhone 15 and a Galaxy S24 preset (Safari's and Chrome's engines), upright and on its side, with no errors.
 - **Tap targets:** 44px under a finger, 32px under a mouse.
 - **Automated:** axe and HTML_CodeSniffer (WCAG 2 AA) on 8 states with 0 errors, and clean HTML validation.
 
