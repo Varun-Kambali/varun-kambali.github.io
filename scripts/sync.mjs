@@ -274,9 +274,9 @@ export function renderReadme(md, projects, today) {
   return stamp(md, setSection(md, "projects", readmeProjects(projects)), today);
 }
 
-function report(projects, warnings) {
+export function report(projects, warnings) {
   const lines = projects.map((p) => {
-    const bits = [statusLabel(p) + (p.live.release ? ` (${p.live.release})` : ""), p.live.public ? "public" : "not public yet"];
+    const bits = [statusLabel(p), p.live.public ? "public" : "not public yet"];
     if (p.live.result) bits.push(`result: ${p.live.result}`);
     else if (p.live.headline) bits.push(`results row: ${p.live.headline}`);
     return `- ${p.id} ${p.title}: ${bits.join(", ")}`;

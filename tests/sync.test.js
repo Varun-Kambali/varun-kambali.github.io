@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { collect, offlineFetcher, renderSite, renderReadme, stamp, setSection, liveFetcher, unbackedNumbers, skillLabels } from "../scripts/sync.mjs";
+import { collect, offlineFetcher, renderSite, renderReadme, stamp, setSection, liveFetcher, unbackedNumbers, skillLabels, report } from "../scripts/sync.mjs";
 
 const config = JSON.parse(await readFile(new URL("../data/projects.json", import.meta.url), "utf8"));
 const site = await readFile(new URL("../index.html", import.meta.url), "utf8");
@@ -127,7 +127,7 @@ test("the README lists shipped and active projects in first person, then what's 
   assert.match(out, /2 Nov 2026/);
 });
 
-test("no version numbers in what visitors read: they belong on the releases page", async () => {
+test("no version numbers in the pages or the report: they belong on the releases page", async () => {
   const projects = await collect(
     config,
     fixture({
@@ -136,7 +136,7 @@ test("no version numbers in what visitors read: they belong on the releases page
     }),
   );
   const md = "<!-- sync:projects:start -->\nold\n<!-- sync:projects:end -->\n<!-- sync:stamp:start -->1 Oct 2026<!-- sync:stamp:end -->\n";
-  for (const text of [renderReadme(md, projects, "2026-11-02"), renderSite(site, projects, "Varun-Kambali", "2026-11-02")]) {
+  for (const text of [renderReadme(md, projects, "2026-11-02"), renderSite(site, projects, "Varun-Kambali", "2026-11-02"), report(projects, [])]) {
     assert.doesNotMatch(text, /\bv\d+(\.\d+)*\b/);
   }
 });
