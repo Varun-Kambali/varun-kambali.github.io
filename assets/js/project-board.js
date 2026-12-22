@@ -71,7 +71,7 @@ async function fill(card) {
   const pill = card.querySelector("[data-pill]");
   if (pill && release.ok && isV1OrLater(release.body.tag_name)) {
     pill.dataset.status = "shipped";
-    pill.textContent = `Shipped ${release.body.tag_name}`;
+    pill.textContent = "Shipped";
   }
 }
 
