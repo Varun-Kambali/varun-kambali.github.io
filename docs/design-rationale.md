@@ -60,6 +60,7 @@ Motion shows how something came to be, or answers a press. I went through record
 | The theme opens as a circle from its button | The change starts where you pressed |
 
 - **Everything that moves by itself for more than five seconds can be stopped** with "Pause motion" under the plate. A press on a number also ends the tour.
+- **Each number holds the plate for 3.5 seconds.** At 6.5 the plate looked stuck, and few people would have stayed for the fourth number. The round still ends after one pass, and a press keeps any number up for as long as you want.
 - **With reduced motion on, nothing moves** and every picture is already in its final state. The same is true without JavaScript.
 - **In the profile README** an image can't have a pause button, so its pictures play four times and then rest.
 - **Left out on purpose:** splash screens, sound, custom cursors, tilted text and hovers that push the layout around. They looked good in the recordings and would cost a reader time here.

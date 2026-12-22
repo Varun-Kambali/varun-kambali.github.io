@@ -83,7 +83,7 @@ Plain words with a dotted underline, solid on hover. The hit area is `--target-m
 
 ## Motion
 
-- Feedback 150ms, changes 220ms, a plate change about 1.1s from left to right.
+- Feedback 150ms, changes 220ms, a plate change about 1.1s from left to right. The hero shows each number for 3.5s: one round takes 14s, then it rests.
 - Moments play once, when reached: the name, the recipe field, the slip, the stages, the footer plate.
 - The hero plate may keep moving because "Pause motion" stops it. Nothing else loops on the site.
 - Images in the profile README play four times, then rest.

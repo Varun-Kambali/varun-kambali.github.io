@@ -12,9 +12,9 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const DURATION = 700;
 const SWEEP = 420;
 const LENS = 96; // how far from the pointer dots react, in plate units
-const RIPPLE = 6200; // one ripple across the figure, in ms
+const RIPPLE = 4000; // one ripple across the figure, in ms
 const FRAME = 1000 / 30; // breathing needs no more than 30 frames a second
-const TURN = 6500; // how long the hero shows each number
+const TURN = 3500; // how long the hero shows each number
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const shade = (colours, tone) => rgb(colours[Math.min(colours.length - 1, Math.floor((tone / 100) * colours.length))]);
