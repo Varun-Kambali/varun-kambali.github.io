@@ -101,6 +101,7 @@ Motion shows how something came to be, or answers a press. I went through record
 
 - **My name as the hero plate on the site:** the name is already the headline there, and the results are the news.
 - **My name in dots, anywhere:** I drew it for the GitHub profile and the link preview. Each stroke is only two dots wide, so the edges came out ragged and twelve letters took a second look. A name should be read at once. Dots suit two or three big digits; the name is set in type.
+- **A small moving map beside my name in the profile banner:** dots joined by lines that drew themselves. It said nothing the page below doesn't, and it pulled the eye off the name.
 - **Rotating skill words in the profile banner** (the old one had them): they repeated what the page says below, and moving text is hard to read.
 - **Plates that change with light and dark mode:** a plate should be the same object everywhere, and yellow needs a dark ground to stand out.
 - **A slip that prints without a stop:** it would read as a loading bar. The pause before the total is what makes it an answer.

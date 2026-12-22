@@ -267,27 +267,16 @@ export function edgeDots(width = 1600, height = 96, seed = 31) {
 
 // Name banner -----------------------------------------------------------------------------
 
-// The README's header: the name set in type on a plain card, in a light and a dark version. On
-// the right, a small picture of the evidence map with no words in it: four skills on one side,
-// the work that proves them on the other. The lines draw themselves four times, then stay.
+// The README's header: the name and role in type on a plain card, in a light and a dark version.
+// Nothing in it moves.
 const HEADER = {
-  light: { card: "#FBFBFA", edge: "#E4E4E7", ink: "#18181B", line: "#8B8B94", skill: "#3D7861", work: "#FBD24E" },
-  dark: { card: "#111113", edge: "#2E2E33", ink: "#F4F4F5", line: "#75757F", skill: "#5E9A80", work: "#FBD24E" },
+  light: { card: "#FBFBFA", edge: "#E4E4E7", ink: "#18181B" },
+  dark: { card: "#111113", edge: "#2E2E33", ink: "#F4F4F5" },
 };
-function headerSvg({ card, edge, ink, line, skill, work }) {
-  const skills = [51, 97, 143, 189];
-  const proof = [66, 120, 174];
-  const links = [[0, 0], [1, 1], [1, 2], [2, 1], [2, 2], [3, 0]];
-  const paths = links.map(([from, to], i) =>
-    `<path pathLength="1" style="animation-delay:${(0.4 + i * 0.25).toFixed(2)}s" d="M924 ${skills[from]}C1000 ${skills[from]} 1000 ${proof[to]} 1076 ${proof[to]}"/>`).join("");
-  const style = `<style>text{font-family:-apple-system,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;fill:${ink}}path{fill:none;stroke:${line};stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1}@media (prefers-reduced-motion:no-preference){path{animation:l 11s ease-in-out 4}@keyframes l{0%,100%{stroke-dashoffset:0}4%{stroke-dashoffset:1}16%{stroke-dashoffset:0}}}</style>`;
-  return page(1200, 240, "Varun Kambali, AI Engineer in Bengaluru", `${style}
-<rect x="1" y="1" width="1198" height="238" rx="10" fill="${card}" stroke="${edge}"/>
-<text x="56" y="124" font-size="72" font-weight="600" letter-spacing="-1">Varun Kambali</text>
-<text x="60" y="174" font-size="28" font-weight="500">AI Engineer in Bengaluru</text>
-${paths}
-<g fill="${skill}">${skills.map((y) => `<circle cx="912" cy="${y}" r="10"/>`).join("")}</g>
-<g fill="${work}">${proof.map((y) => `<circle cx="1094" cy="${y}" r="16"/>`).join("")}</g>`);
+function headerSvg({ card, edge, ink }) {
+  return page(1200, 212, "Varun Kambali, AI Engineer in Bengaluru", `<rect x="1" y="1" width="1198" height="210" rx="10" fill="${card}" stroke="${edge}"/>
+<g fill="${ink}" font-family="-apple-system,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"><text x="56" y="110" font-size="72" font-weight="600" letter-spacing="-1">Varun Kambali</text>
+<text x="60" y="160" font-size="28" font-weight="500">AI Engineer in Bengaluru</text></g>`);
 }
 
 // The picture a shared link shows: the same name and role in the site's own type, beside a plate.
