@@ -42,7 +42,7 @@ test("a public repo gets its links, demo and Shipped status from a v1 release", 
   assert.equal(p1.live.headline, "Calorie error against the dataset totals, MAPE (%): 31.2% → 6.4%", "the row named in evalRow, not the first");
   assert.equal(p1.live.demo, "https://example.org/demo");
   const html = renderSite(site, projects, "Varun-Kambali", "2026-11-01");
-  assert.match(html, /<p class="entry__status" data-pill data-status="shipped">Shipped v1\.0\.0<\/p>/);
+  assert.match(html, /<p class="entry__status" data-pill data-status="shipped">Shipped<\/p>/, "a status word, with no version number");
   assert.match(html, /<p class="entry__links"><a href="https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp">Code<\/a> · <a href="https:\/\/example\.org\/demo">Live demo<\/a> · <a href="https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\/blob\/main\/evals\/results\/summary\.md">Eval results<\/a><\/p>/);
   assert.match(html, /<!-- sync:stamp:start -->1 Nov 2026<!-- sync:stamp:end -->/);
   assert.doesNotMatch(html, /id-chip/, "no resume line IDs on project entries");

@@ -143,9 +143,8 @@ export function formatDate(iso) {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
-function statusLabel(p) {
-  return p.status === "shipped" && p.live.release ? `Shipped ${p.live.release}` : STATUS_LABEL[p.status];
-}
+// No version number: that belongs on the repo's releases page.
+const statusLabel = (p) => STATUS_LABEL[p.status];
 
 function skillTags(p, labels, warn, indent) {
   return p.skills

@@ -6,7 +6,7 @@
 ---
 
 **Project:** Varun Kambali portfolio site
-**Version:** v3, "annotated resume" (2026-10-18). It replaces v2 (warm paper, terracotta, display serif), which read as machine-made: cream with a rust accent and a big serif headline has become a stock look of generated sites.
+**Current design:** "annotated resume" (2026-10-18). It replaces the first one (warm paper, terracotta, display serif), which read as machine-made: cream with a rust accent and a big serif headline has become a stock look of generated sites.
 
 ---
 
@@ -69,7 +69,7 @@ A resume line or a project: ID (mono, muted) and title (600), the description (m
 An inline ordered list: "Question → Generate SQL → Validate → Execute", with the arrows drawn in CSS and hidden from screen readers. Stage names come only from the resume.
 
 ### Project entry
-Like an entry, plus a status word in mono and the colour of its state ("In progress", "Next", "Planned", "Shipped v1.0.0"), and a small definition list (Repo, Demo, Headline eval, Last push). Written by the daily sync.
+Like an entry, plus a status word in mono and the colour of its state ("In progress", "Next", "Planned", "Shipped"), and a small definition list (Repo, Demo, Headline eval, Last push). Written by the daily sync.
 
 ### Status line
 "LangGraph: 2 resume lines and 1 project." with Copy link and Clear. It sits under the lenses on desktop; on phones it's fixed to the bottom of the screen while something is highlighted.
