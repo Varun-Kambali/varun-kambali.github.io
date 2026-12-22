@@ -1,6 +1,6 @@
 # Design rationale
 
-Why the site looks and behaves the way it does. The values themselves (every colour, size and spacing step) live in [`design-system/varun-kambali-portfolio/MASTER.md`](../design-system/varun-kambali-portfolio/MASTER.md) and [`assets/css/tokens.css`](../assets/css/tokens.css); this file records the reasons. Current version: v4, "dot plates" (2026-12-22).
+Why the site looks and behaves the way it does. The values themselves (every colour, size and spacing step) live in [`design-system/varun-kambali-portfolio/MASTER.md`](../design-system/varun-kambali-portfolio/MASTER.md) and [`assets/css/tokens.css`](../assets/css/tokens.css); this file records the reasons. Current design: "dot plates" (2026-12-22).
 
 ## Brief and mood
 
@@ -8,7 +8,7 @@ Why the site looks and behaves the way it does. The values themselves (every col
 - **The one task:** find out what I have built and see the proof for a skill they care about, quickly.
 - **Three feeling words:** curious, specific, trustworthy.
 - **Must never happen:** a claim with nothing behind it, or a page that breaks on a small phone.
-- **What v3 lacked:** it was clear and honest, an annotated resume on near-white paper, but nothing on it could only be mine. I kept its structure and its highlighter, and gave it one idea of its own.
+- **What the last design lacked:** it was clear and honest, an annotated resume on near-white paper, but nothing on it could only be mine. I kept its structure and its highlighter, and gave it one idea of its own.
 
 ## The idea: a pattern that isn't obvious at first glance
 
@@ -26,7 +26,7 @@ Colour-vision plates have an obvious risk: some people can't read them. Every nu
 ## Palette
 
 - **A deep green field** (`#12291F`) carries the plates. It is the same in light and dark mode, so a plate never changes.
-- **One yellow** (`#FBD24E`) means "look here": the figure in a plate, the section being read, the pressed choice, the matching dot. The highlighter from v3 is a paler version of the same yellow.
+- **One yellow** (`#FBD24E`) means "look here": the figure in a plate, the section being read, the pressed choice, the matching dot. The highlighter from the last design is a paler version of the same yellow.
 - **The page** leans slightly green (`#F7F8F3` light, `#0A120E` dark), so the field and the page look like the same material. I aim for about 60 parts page, 30 parts field and 10 parts yellow.
 - **Warm and red dots** appear once, in the thali, because dal, rice and rajma have those colours.
 - **Status words** use green, amber and grey. They are words as well as colours.
@@ -35,7 +35,7 @@ Colour-vision plates have an obvious risk: some people can't read them. Every nu
 
 - **Anek Latin, expanded and bold,** for my name, section heads and the big figures. It belongs to a type family drawn for Indian scripts by a foundry in India, its wide round letters sit well next to circles, and nothing else on the page is as heavy.
 - **IBM Plex Sans** for everything you read, **Plex Mono** for dates, status words and the printed slip.
-- **The ranks:** name up to 92px, section heads up to 52px, project and role titles 26px, entry titles 21px, body 17px. In v3 a section head was 22px and the page read as one grey run; now each part has a clear start.
+- **The ranks:** name up to 92px, section heads up to 52px, project and role titles 26px, entry titles 21px, body 17px. Before, a section head was 22px and the page read as one grey run; now each part has a clear start.
 
 ## Layout
 
@@ -99,9 +99,10 @@ Motion shows how something came to be, or answers a press. I went through record
 
 ## Decided against
 
-- **My name as the hero plate on the site:** the name is already the headline there, and the results are the news. The name plate opens the GitHub profile instead, where a name is what you expect first.
+- **My name as the hero plate on the site:** the name is already the headline there, and the results are the news.
+- **My name in dots, anywhere:** I drew it for the GitHub profile and the link preview. Each stroke is only two dots wide, so the edges came out ragged and twelve letters took a second look. A name should be read at once. Dots suit two or three big digits; the name is set in type.
 - **Rotating skill words in the profile banner** (the old one had them): they repeated what the page says below, and moving text is hard to read.
 - **Plates that change with light and dark mode:** a plate should be the same object everywhere, and yellow needs a dark ground to stand out.
 - **A slip that prints without a stop:** it would read as a loading bar. The pause before the total is what makes it an answer.
-- **44px controls everywhere,** as in v3: right under a finger, but with a mouse it stretched the skills panel for no gain. The size now follows the pointer.
+- **44px controls everywhere,** as before: right under a finger, but with a mouse it stretched the skills panel for no gain. The size now follows the pointer.
 - **Letting long labels wrap wherever the line runs out:** "Model benchmarking (quality," / "latency, cost)" splits the meaning. Labels have planned break points instead.

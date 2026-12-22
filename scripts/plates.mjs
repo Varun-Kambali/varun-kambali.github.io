@@ -38,17 +38,9 @@ export const GLYPHS = {
   5: { w: 0.6, lines: [[[0.54, 0], [0.1, 0], [0.05, 0.46], ...arc(0.28, 0.68, 0.31, 0.32, 225, 500)]] },
   7: { w: 0.58, lines: [[[0, 0], [0.58, 0], [0.18, 1]]] },
   9: { w: 0.6, lines: [arc(0.3, 0.3, 0.3, 0.3, 0, 360, 40), [[0.6, 0.3], [0.58, 0.52], [0.48, 0.78], [0.3, 1]]] },
-  A: { w: 0.76, lines: [[[0, 1], [0.38, 0], [0.76, 1]], [[0.15, 0.66], [0.61, 0.66]]] },
-  B: { w: 0.58, lines: [[[0, 0], [0, 1]], [[0, 0], ...arc(0.28, 0.24, 0.25, 0.24, -90, 90), [0, 0.48]], [[0, 0.48], ...arc(0.29, 0.74, 0.29, 0.26, -90, 90), [0, 1]]] },
   H: { w: 0.62, lines: [[[0, 0], [0, 1]], [[0.62, 0], [0.62, 1]], [[0, 0.5], [0.62, 0.5]]] },
   I: { w: 0, lines: [[[0, 0], [0, 1]]] },
-  K: { w: 0.62, lines: [[[0, 0], [0, 1]], [[0.6, 0], [0, 0.6]], [[0.2, 0.42], [0.62, 1]]] },
-  L: { w: 0.5, lines: [[[0, 0], [0, 1], [0.5, 1]]] },
   M: { w: 0.8, lines: [[[0, 1], [0, 0], [0.4, 0.62], [0.8, 0], [0.8, 1]]] },
-  N: { w: 0.64, lines: [[[0, 1], [0, 0], [0.64, 1], [0.64, 0]]] },
-  R: { w: 0.6, lines: [[[0, 1], [0, 0], ...arc(0.3, 0.27, 0.28, 0.27, -90, 90), [0, 0.54]], [[0.26, 0.54], [0.62, 1]]] },
-  U: { w: 0.62, lines: [[[0, 0], [0, 0.66], ...arc(0.31, 0.66, 0.31, 0.34, 180, 0), [0.62, 0]]] },
-  V: { w: 0.74, lines: [[[0, 0], [0.37, 1], [0.74, 0]]] },
   " ": { w: 0.36, lines: [] },
 };
 
@@ -275,12 +267,35 @@ export function edgeDots(width = 1600, height = 96, seed = 31) {
 
 // Name banner -----------------------------------------------------------------------------
 
-export function nameDots(width, height, size, seed = 5) {
-  const line = (text, cy) => lettering(text, { cx: width / 2, cy, height: size, weight: 0.24, gap: 0.4 });
-  const first = line("VARUN", height / 2 - size * 0.67);
-  const last = line("KAMBALI", height / 2 + size * 0.67);
-  const figure = { segments: [...first.segments, ...last.segments], half: first.half };
-  return pack({ width, height, inside: box(width, height), figure, seed, radii: [12, 10, 8.5, 7, 5.8, 4.8, 3.9, 3.1], tries: 16000 });
+// The README's header: the name set in type on a plain card, in a light and a dark version. On
+// the right, a small picture of the evidence map with no words in it: four skills on one side,
+// the work that proves them on the other. The lines draw themselves four times, then stay.
+const HEADER = {
+  light: { card: "#FBFBFA", edge: "#E4E4E7", ink: "#18181B", line: "#8B8B94", skill: "#3D7861", work: "#FBD24E" },
+  dark: { card: "#111113", edge: "#2E2E33", ink: "#F4F4F5", line: "#75757F", skill: "#5E9A80", work: "#FBD24E" },
+};
+function headerSvg({ card, edge, ink, line, skill, work }) {
+  const skills = [51, 97, 143, 189];
+  const proof = [66, 120, 174];
+  const links = [[0, 0], [1, 1], [1, 2], [2, 1], [2, 2], [3, 0]];
+  const paths = links.map(([from, to], i) =>
+    `<path pathLength="1" style="animation-delay:${(0.4 + i * 0.25).toFixed(2)}s" d="M924 ${skills[from]}C1000 ${skills[from]} 1000 ${proof[to]} 1076 ${proof[to]}"/>`).join("");
+  const style = `<style>text{font-family:-apple-system,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;fill:${ink}}path{fill:none;stroke:${line};stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1}@media (prefers-reduced-motion:no-preference){path{animation:l 11s ease-in-out 4}@keyframes l{0%,100%{stroke-dashoffset:0}4%{stroke-dashoffset:1}16%{stroke-dashoffset:0}}}</style>`;
+  return page(1200, 240, "Varun Kambali, AI Engineer in Bengaluru", `${style}
+<rect x="1" y="1" width="1198" height="238" rx="10" fill="${card}" stroke="${edge}"/>
+<text x="56" y="124" font-size="72" font-weight="600" letter-spacing="-1">Varun Kambali</text>
+<text x="60" y="174" font-size="28" font-weight="500">AI Engineer in Bengaluru</text>
+${paths}
+<g fill="${skill}">${skills.map((y) => `<circle cx="912" cy="${y}" r="10"/>`).join("")}</g>
+<g fill="${work}">${proof.map((y) => `<circle cx="1094" cy="${y}" r="16"/>`).join("")}</g>`);
+}
+
+// The picture a shared link shows: the same name and role in the site's own type, beside a plate.
+function socialSvg(dots) {
+  return page(1200, 630, "Varun Kambali, AI Engineer in Bengaluru", `<rect width="1200" height="630" fill="${FIELD}"/>
+<g fill="#F4F6F1"><g font-family="Anek Latin" font-weight="700" font-size="104" style="font-stretch:125%"><text x="72" y="282">Varun</text><text x="72" y="384">Kambali</text></g>
+<text x="76" y="452" font-family="IBM Plex Sans" font-weight="500" font-size="36">AI Engineer in Bengaluru</text></g>
+<g transform="translate(664 79) scale(0.7375)">${circles(dots)}</g>`);
 }
 
 // A figure that sinks into the green and surfaces again, left to right, a few times over, then rests. For the
@@ -307,13 +322,6 @@ function surfacing(dots, width, { cycle = 11, times = 4, wait = 0.4, step = 0.09
     return `<g class="s d${band}" fill="${colour}" style="--c:${colour}">${list.join("")}</g>`;
   });
   return { style, body: [circles(still, fill), ...moving].join("\n") };
-}
-
-function nameSvg(dots, width, height, animated) {
-  const field = `<rect width="${width}" height="${height}" fill="${FIELD}"/>`;
-  if (!animated) return page(width, height, "Varun Kambali", `${field}\n${circles(dots)}`);
-  const { style, body } = surfacing(dots, width);
-  return page(width, height, "Varun Kambali", `${style}\n${field}\n${body}`);
 }
 
 // The four numbers take turns: each surfaces a quarter of a cycle after the one before.
@@ -398,14 +406,14 @@ async function main(argv) {
   const hi = lettering("HI", { cx: MID, cy: MID, height: 290, weight: 0.26, gap: 0.46 });
   await save("hi.svg", plateSvg(pack({ width: SIZE, height: SIZE, inside: circle(MID, MID, 312), figure: hi, seed: 8, radii: [15, 13, 11, 9.5, 8, 6.8, 5.6, 4.6, 3.8], tries: 7000 }), "Hi"));
   await save("edge.svg", page(1600, 96, "", circles(edgeDots())));
-  await save("social.svg", nameSvg(nameDots(1200, 630, 150, 6), 1200, 630, false));
+  await save("social.svg", socialSvg(plate(PLATES.find((p) => p.id === "92"), 11)));
   await writeFile(resolve(ROOT, "assets/favicon.svg"), faviconSvg());
 
   const at = argv.indexOf("--readme");
   if (at !== -1) {
     const dir = resolve(argv[at + 1], "assets");
     await mkdir(dir, { recursive: true });
-    await save("name.svg", nameSvg(nameDots(1280, 440, 158), 1280, 440, true), dir);
+    for (const [mode, colours] of Object.entries(HEADER)) await save(`header-${mode}.svg`, headerSvg(colours), dir);
     for (const [i, spec] of PLATES.entries()) await save(`${spec.id}.svg`, movingPlate(plate(spec, 11 + i), spec.title, i), dir);
     await save("recipes.svg", recipesReadme(), dir);
     await save("thali.svg", thaliReadme(thali, bowls), dir);

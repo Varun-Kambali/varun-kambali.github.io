@@ -6,13 +6,13 @@
 ---
 
 **Project:** Varun Kambali portfolio site
-**Version:** v4, "dot plates" (2026-12-22). It keeps v3's structure, evidence map and highlighter, and replaces the near-white annotated resume look. Reasons: `docs/design-rationale.md`.
+**Current design:** "dot plates" (2026-12-22). It keeps the structure, evidence map and highlighter of the annotated resume before it, and replaces that near-white look. Reasons: `docs/design-rationale.md`.
 
 ---
 
 ## Direction: a pattern that surfaces from a field of dots
 
-Numbers and names are hidden in fields of dots, like a colour-vision plate, and surface when you arrive or press. The idea comes from Varun's own line about "the pattern that isn't obvious at first glance". Rules that keep it honest:
+Numbers are hidden in fields of dots, like a colour-vision plate, and surface when you arrive or press. The idea comes from Varun's own line about "the pattern that isn't obvious at first glance". Rules that keep it honest:
 
 - **A dot on a project picture stands for one real thing** (a recipe, a dish, an ingredient). No decorative data.
 - **Every number in a plate is also text** beside it.
