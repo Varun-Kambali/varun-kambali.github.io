@@ -1,34 +1,49 @@
-/* Design tokens, v3 "annotated resume". Source of truth: design-system/varun-kambali-portfolio/MASTER.md */
+/* Design tokens, "dot plates". Source of truth: design-system/varun-kambali-portfolio/MASTER.md */
 
 :root {
   color-scheme: light;
 
-  --color-bg: #FBFBFA;
-  /* Same warm lean as the page and surface-2 (less blue than red and green), so every
-     light neutral reads as one paper; pure white would look cold beside them */
-  --color-surface: #FDFDFC;
-  --color-surface-2: #F2F2F0;
-  --color-text: #18181B;
-  --color-text-muted: #52525B;
-  --color-border: #E4E4E7;
-  --color-border-strong: #8B8B94;
-  --color-accent: #18181B;
+  /* The green field behind the plates. It is the same in both themes, so a plate never changes. */
+  --field: #12291F;
+  --field-raised: #1B3A2D;
+  --field-line: #45866D;
+  --field-text: #F2F5EC;
+  --field-muted: #B4C4B9;
+  --dot: #FBD24E;
+
+  /* The printed answer is paper: also the same in both themes */
+  --paper: #FDFEFB;
+  --paper-text: #14211B;
+  --paper-muted: #4B5A52;
+  --paper-line: #76847B;
+  --paper-marker: #FDE68A;
+
+  --color-bg: #F7F8F3;
+  --color-surface: #FDFEFB;
+  --color-surface-2: #ECEFE6;
+  --color-text: #14211B;
+  --color-text-muted: #4B5A52;
+  --color-border: #D8DED3;
+  --color-border-strong: #76847B;
   --color-marker: #FDE68A;
-  --color-marker-text: #18181B;
+  --color-marker-text: #14211B;
 
-  --status-progress: #9A3412;
-  --status-ok: #166534;
-  --status-plan: #52525B;
+  --status-progress: #8A4B08;
+  --status-ok: #17603F;
+  --status-plan: #4B5A52;
 
+  --font-display: "Anek Latin", "IBM Plex Sans", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 2rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --text-name: clamp(3rem, 1.6rem + 5.6vw, 5.75rem);
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -37,57 +52,62 @@
   --space-xl: 2rem;
   --space-2xl: 3rem;
   --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
 
-  /* Smallest hit area for any control: 44px, the touch-target size Apple and WCAG 2.5.5 use */
-  --target-min: 2.75rem;
+  /* Smallest hit area: 44px under a finger, 32px under a mouse (WCAG 2.5.8 asks for 24px) */
+  --target-min: 2rem;
 
   --radius-sm: 4px;
   --radius-md: 8px;
 
-  --content-max: 72rem;
-  --prose-max: 66ch;
+  --content-max: 80rem;
+  --prose-max: 62ch;
+  --edge: 6rem;
 
   --duration-fast: 150ms;
   --duration-base: 220ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (pointer: coarse) {
+  :root { --target-min: 2.75rem; }
 }
 
 /* Dark theme: follows the OS unless the visitor picked light */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #111113;
-    --color-surface: #18181B;
-    --color-surface-2: #202024;
-    --color-text: #F4F4F5;
-    --color-text-muted: #A1A1AA;
-    --color-border: #2E2E33;
-    --color-border-strong: #75757F;
-    --color-accent: #F4F4F5;
-    --color-marker: #5B4A10;
+    --color-bg: #0A120E;
+    --color-surface: #121C17;
+    --color-surface-2: #17241D;
+    --color-text: #EDF1E8;
+    --color-text-muted: #A6B5AB;
+    --color-border: #24352C;
+    --color-border-strong: #6D7F75;
+    --color-marker: #5C4B0E;
     --color-marker-text: #FEF3C7;
-    --status-progress: #FDBA74;
-    --status-ok: #86EFAC;
-    --status-plan: #A1A1AA;
+    --status-progress: #F6B93B;
+    --status-ok: #8FD3AE;
+    --status-plan: #A6B5AB;
   }
 }
 
 /* Dark theme picked with the toggle */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #111113;
-  --color-surface: #18181B;
-  --color-surface-2: #202024;
-  --color-text: #F4F4F5;
-  --color-text-muted: #A1A1AA;
-  --color-border: #2E2E33;
-  --color-border-strong: #75757F;
-  --color-accent: #F4F4F5;
-  --color-marker: #5B4A10;
+  --color-bg: #0A120E;
+  --color-surface: #121C17;
+  --color-surface-2: #17241D;
+  --color-text: #EDF1E8;
+  --color-text-muted: #A6B5AB;
+  --color-border: #24352C;
+  --color-border-strong: #6D7F75;
+  --color-marker: #5C4B0E;
   --color-marker-text: #FEF3C7;
-  --status-progress: #FDBA74;
-  --status-ok: #86EFAC;
-  --status-plan: #A1A1AA;
+  --status-progress: #F6B93B;
+  --status-ok: #8FD3AE;
+  --status-plan: #A6B5AB;
 }
 
 @media (prefers-reduced-motion: reduce) {

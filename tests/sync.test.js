@@ -43,7 +43,7 @@ test("a public repo gets its links, demo and Shipped status from a v1 release", 
   assert.equal(p1.live.demo, "https://example.org/demo");
   const html = renderSite(site, projects, "Varun-Kambali", "2026-11-01");
   assert.match(html, /<p class="entry__status" data-pill data-status="shipped">Shipped<\/p>/, "a status word, with no version number");
-  assert.match(html, /<p class="entry__links"><a href="https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp">Code<\/a> · <a href="https:\/\/example\.org\/demo">Live demo<\/a> · <a href="https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\/blob\/main\/evals\/results\/summary\.md">Eval results<\/a><\/p>/);
+  assert.match(html, /<p class="entry__links"><a href="https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp">Code<\/a> <a href="https:\/\/example\.org\/demo">Live demo<\/a> <a href="https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\/blob\/main\/evals\/results\/summary\.md">Eval results<\/a><\/p>/);
   assert.match(html, /<!-- sync:stamp:start -->1 Nov 2026<!-- sync:stamp:end -->/);
   assert.doesNotMatch(html, /id-chip/, "no resume line IDs on project entries");
 });
@@ -113,16 +113,40 @@ test("stamp moves only when content changes", () => {
 });
 
 test("the README lists shipped and active projects in first person, then what's next", async () => {
+  const planned = { ...config, projects: config.projects.map((p) => (p.id === "P3" ? { ...p, status: "next" } : p)) };
   const md = "x\n<!-- sync:projects:start -->\nold\n<!-- sync:projects:end -->\n<sub>Updated <!-- sync:stamp:start -->1 Oct 2026<!-- sync:stamp:end --></sub>\n";
-  const projects = await collect(config, fixture({ repos: [repo("nutrition-mcp")], raw: { "nutrition-mcp/main/evals/results/summary.md": SUMMARY } }));
+  const projects = await collect(planned, fixture({ repos: [repo("nutrition-mcp")], raw: { "nutrition-mcp/main/evals/results/summary.md": SUMMARY } }));
   const out = renderReadme(md, projects, "2026-11-02");
-  assert.match(out, /### \[Nutrition MCP server\]\(https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\) · shipped\n\nWhen I asked AI assistants/);
-  assert.match(out, /Latest eval: Calorie error against the dataset totals, MAPE \(%\): 31\.2% → 6\.4%\.\n\n\[Eval results\]\(https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\/blob\/main\/evals\/results\/summary\.md\)/);
-  assert.match(out, /### Meal-planner multi-agent · in progress\n\nI follow a meal plan/, "a project that isn't public yet has no link");
+  assert.match(out, /### \[Nutrition MCP server\]\(https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\)\n\n<img alt="[^"]+" src="assets\/thali\.svg"[^>]*>\n\n[^#]*When I asked AI assistants/);
+  assert.match(out, /\*\*Latest eval: Calorie error against the dataset totals, MAPE \(%\): 31\.2% → 6\.4%\.\*\*\n\n/, "the result comes first, in bold");
+  assert.match(out, /does the arithmetic\.\n\n\[Eval results\]\(https:\/\/github\.com\/Varun-Kambali\/nutrition-mcp\/blob\/main\/evals\/results\/summary\.md\)/);
+  assert.match(out, /### Meal-planner multi-agent · in progress\n\n<img [^>]+>\n\nI follow a meal plan/, "a project that isn't public yet has no link");
   assert.match(out, /Up next: \*\*Household docs vault\*\*, private document AI that runs locally/);
   assert.doesNotMatch(out, /\| P\d \|/, "no table of IDs");
   assert.doesNotMatch(out, /\p{Extended_Pictographic}/u, "no emoji in the README");
   assert.match(out, /2 Nov 2026/);
+});
+
+test("no version numbers in what visitors read: they belong on the releases page", async () => {
+  const projects = await collect(
+    config,
+    fixture({
+      repos: config.projects.map((p) => repo(p.repo)),
+      api: Object.fromEntries(config.projects.map((p) => [`/repos/Varun-Kambali/${p.repo}/releases/latest`, { tag_name: "v1.4.0" }])),
+    }),
+  );
+  const md = "<!-- sync:projects:start -->\nold\n<!-- sync:projects:end -->\n<!-- sync:stamp:start -->1 Oct 2026<!-- sync:stamp:end -->\n";
+  for (const text of [renderReadme(md, projects, "2026-11-02"), renderSite(site, projects, "Varun-Kambali", "2026-11-02")]) {
+    assert.doesNotMatch(text, /\bv\d+(\.\d+)*\b/);
+  }
+});
+
+test("projects appear in the order set in projects.json, each with its picture", async () => {
+  const projects = await collect(config, fixture());
+  projects[0].visual = '<img class="p1" src="x.svg" alt="">\n';
+  const html = renderSite(site, projects, "Varun-Kambali", "2026-11-01");
+  assert.deepEqual([...html.matchAll(/<article class="entry entry--project" id="(P\d)"/g)].map((m) => m[1]), ["P2", "P3", "P1"]);
+  assert.match(html, /id="P1"[^>]*>\n {12}<img class="p1"/, "the picture comes first in its entry");
 });
 
 test("missing markers fail loudly", () => {
@@ -141,10 +165,10 @@ test("an API failure stops the run instead of blanking the cards", async () => {
 
 test("the right-now line follows the project in progress, then the next one", async () => {
   const inProgress = renderSite(site, await collect(config, fixture()), "Varun-Kambali", "2026-11-01");
-  assert.match(inProgress, /<p class="now" data-now data-repo="meal-planner-agents">Right now I'm building <a href="#P2">Meal-planner multi-agent<\/a>\./);
+  assert.match(inProgress, /<p class="now" data-now data-repo="meal-planner-agents">Right now I’m building <a href="#P2">Meal-planner multi-agent<\/a>\./);
   const later = { ...config, projects: config.projects.map((p) => ({ ...p, status: { P1: "shipped", P2: "shipped", P3: "next" }[p.id] })) };
   const html = renderSite(site, await collect(later, fixture()), "Varun-Kambali", "2026-11-01");
-  assert.match(html, /<p class="now" data-now data-repo="household-docs-vault">Next I'm building <a href="#P3">Household docs vault<\/a>\./);
+  assert.match(html, /<p class="now" data-now data-repo="household-docs-vault">Next I’m building <a href="#P3">Household docs vault<\/a>\./);
 });
 
 test("a case study in the repo is linked from the site entry and the README", async () => {

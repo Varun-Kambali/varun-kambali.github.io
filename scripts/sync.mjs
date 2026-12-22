@@ -171,6 +171,9 @@ function resultText(p) {
   return "";
 }
 
+// The order a visitor meets the projects in: "order" in data/projects.json, then by id.
+const inOrder = (projects) => [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
 const isActive = (p) => p.status === "shipped" || p.status === "progress";
 
 // One entry per project: it is both the project's card and its evidence on the map.
@@ -180,20 +183,26 @@ function projectEntry(p, labels, warn) {
   const attrs = `${p.evalRow ? ` data-eval-row="${esc(p.evalRow)}"` : ""}${p.demo ? ` data-demo="${esc(p.demo)}"` : ""}`;
   const lines = [
     `          <article class="entry entry--project" id="${p.id}" data-evidence data-kind="project" data-project data-repo="${esc(p.repo)}"${attrs}>`,
+  ];
+  if (p.visual) lines.push(p.visual.trimEnd().replace(/^/gm, "            "));
+  lines.push(
+    `            <div class="project__head">`,
     `            <h3 class="entry__title">${esc(p.title)}</h3>`,
     `            <p class="entry__status" data-pill data-status="${p.status}">${esc(statusLabel(p))}</p>`,
-    `            <p>${esc(p.story || p.summary)}</p>`,
-  ];
-  if (result) lines.push(`            <p class="entry__result">${esc(result)}</p>`);
+  );
   if (linkList.length) {
-    const anchors = linkList.map(([text, href]) => `<a href="${esc(href)}">${text}</a>`).join(" · ");
+    const anchors = linkList.map(([text, href]) => `<a href="${esc(href)}">${text}</a>`).join(" ");
     lines.push(`            <p class="entry__links">${anchors}</p>`);
   }
+  lines.push(`            </div>`, `            <div class="project__body">`);
+  if (result) lines.push(`            <p class="entry__result">${esc(result)}</p>`);
   lines.push(
+    `            <p>${esc(p.story || p.summary)}</p>`,
     `            <div class="entry__skills">`,
     `              <ul class="tags" aria-label="Skills it shows">`,
     skillTags(p, labels, warn, "                "),
     `              </ul>`,
+    `            </div>`,
     `            </div>`,
     `          </article>`,
   );
@@ -203,12 +212,13 @@ function projectEntry(p, labels, warn) {
 // The README section: a short first-person entry per shipped or active project, then one
 // line for what's coming. Plain Markdown, so it reads well on GitHub and in a text view.
 export function readmeProjects(projects) {
-  const blocks = projects.filter(isActive).map((p) => {
+  const blocks = inOrder(projects).filter(isActive).map((p) => {
     const title = p.live.url ? `[${p.title}](${p.live.url})` : p.title;
-    const status = statusLabel(p).replace(/^\w/, (c) => c.toLowerCase());
-    const parts = [`### ${title} · ${status}`, p.story || p.summary];
+    const parts = [`### ${title}${p.status === "progress" ? " · in progress" : ""}`];
+    if (p.picture) parts.push(`<img alt="${esc(p.picture.alt)}" src="${esc(p.picture.src)}" width="${esc(p.picture.width || "100%")}">`);
     const result = resultText(p);
-    if (result) parts.push(result);
+    if (result) parts.push(result.replace(/^.*?[.!?](?=\s|$)/, "**$&**")); // the headline sentence in bold
+    parts.push(p.story || p.summary);
     const linkList = links(p).slice(1);
     if (linkList.length) parts.push(linkList.map(([text, href]) => `[${text}](${href})`).join(" · "));
     return parts.join("\n\n");
@@ -249,13 +259,13 @@ export function skillLabels(html) {
 function nowLine(projects) {
   const p = projects.find((x) => x.status === "progress") || projects.find((x) => x.status === "next");
   if (!p) return "";
-  const lead = p.status === "progress" ? "Right now I'm building" : "Next I'm building";
+  const lead = p.status === "progress" ? "Right now I’m building" : "Next I’m building";
   return `          <p class="now" data-now data-repo="${esc(p.repo)}">${lead} <a href="#${p.id}">${esc(p.title)}</a>. <span class="now__commit" data-now-commit></span></p>`;
 }
 
 export function renderSite(html, projects, owner, today, warn = () => {}) {
   const labels = skillLabels(html);
-  let next = setSection(html, "board", projects.map((p) => projectEntry(p, labels, warn)).join("\n"));
+  let next = setSection(html, "board", inOrder(projects).map((p) => projectEntry(p, labels, warn)).join("\n"));
   if (next.includes("<!-- sync:now:start -->")) next = setSection(next, "now", nowLine(projects));
   return stamp(html, next, today);
 }
@@ -266,7 +276,7 @@ export function renderReadme(md, projects, today) {
 
 function report(projects, warnings) {
   const lines = projects.map((p) => {
-    const bits = [statusLabel(p), p.live.public ? "public" : "not public yet"];
+    const bits = [statusLabel(p) + (p.live.release ? ` (${p.live.release})` : ""), p.live.public ? "public" : "not public yet"];
     if (p.live.result) bits.push(`result: ${p.live.result}`);
     else if (p.live.headline) bits.push(`results row: ${p.live.headline}`);
     return `- ${p.id} ${p.title}: ${bits.join(", ")}`;
@@ -292,6 +302,8 @@ async function main() {
   const warnings = [];
   const warn = (w) => warnings.includes(w) || warnings.push(w);
   const projects = await collect(config, fetcher, warn);
+  // The picture above each project on the site: written by hand in data/visuals/<id>.html
+  for (const p of projects) p.visual = await readFile(resolve(ROOT, `data/visuals/${p.id}.html`), "utf8").catch(() => "");
   const today = args.today || new Date().toISOString().slice(0, 10);
   let changed = false;
   if (args.site) changed = (await rewrite(args.site, (t) => renderSite(t, projects, config.owner, today, warn))) || changed;

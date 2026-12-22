@@ -9,10 +9,18 @@
   <meta property="og:title" content="Varun Kambali · AI Engineer">
   <meta property="og:description" content="Production RAG, AI agents and LLM evaluation on Google Cloud, plus open-source MCP and agent projects.">
   <meta property="og:url" content="https://varun-kambali.github.io/">
+  <meta property="og:image" content="https://varun-kambali.github.io/assets/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Varun Kambali, spelled out in yellow dots hidden among green ones">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12291F">
   <link rel="canonical" href="https://varun-kambali.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/touch-icon.png">
   <script>
     (function () {
+      document.documentElement.classList.add("js", "js-plates");
       var t = null;
       try { t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme"); } catch (e) { t = null; }
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
@@ -20,36 +28,74 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@125,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/theme.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/evidence-map.js" defer></script>
   <script src="assets/js/project-board.js" type="module"></script>
+  <script src="assets/js/plates.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="layout" data-map>
-    <header class="sidebar" id="top">
-      <div class="sidebar__intro">
-        <h1 class="name">Varun Kambali</h1>
+  <nav class="topbar" aria-label="Sections">
+    <a class="topbar__name" href="#top">Varun Kambali</a>
+    <ul class="nav">
+      <li><a href="#projects"><span class="label">Projects</span></a></li>
+      <li><a href="#experience"><span class="label">Work</span></a></li>
+      <li><a href="#about"><span class="label">About</span></a></li>
+      <li><a href="#contact"><span class="label">Contact</span></a></li>
+    </ul>
+    <button type="button" class="link-button topbar__theme" data-theme-toggle hidden>Theme: auto</button>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero__inner">
+      <div class="hero__words">
+        <h1 class="name"><span>Varun</span> <span>Kambali</span></h1>
         <p class="role-line">AI Engineer in Bengaluru</p>
-        <p class="tagline">I build retrieval, agents and evaluation into LLM systems that run in production on Google Cloud.</p>
-        <nav aria-label="Sections">
-          <ul class="nav">
-            <li><a href="#about"><span class="label">About</span></a></li>
-            <li><a href="#experience"><span class="label">Experience</span></a></li>
-            <li><a href="#projects"><span class="label">Projects</span></a></li>
-            <li><a href="#credentials"><span class="label">Credentials</span></a></li>
-          </ul>
-        </nav>
+        <p class="hero__line">I like getting to the root of things: the bottleneck that is actually causing it, and the pattern that isn’t obvious at first glance.</p>
+        <ul class="hero__links">
+          <li><a href="https://github.com/Varun-Kambali">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/varunkambali">LinkedIn</a></li>
+          <li><a href="mailto:kambalivarun@gmail.com">Email</a></li>
+        </ul>
       </div>
 
+      <div class="hero__plate" data-hero-plate data-src="assets/plates/hero.json">
+        <img class="plate" src="assets/plates/92.svg" width="640" height="640" alt="" fetchpriority="high">
+        <p class="hero__caption" data-plate-caption>A reporting agent for leadership in 20 markets. It checks and repairs its own SQL before running it. <a href="#E1" data-show-line="E1">See this work</a></p>
+        <button type="button" class="link-button hero__motion" data-motion-toggle hidden>Pause motion</button>
+      </div>
+
+      <ol class="finds" data-finds aria-label="Four results from my work. Pick one to see it in the dots.">
+        <li data-plate="92">
+          <div class="find"><strong>92%</strong> <span>execution accuracy on 500+ evaluation questions</span></div>
+          <p class="find__note">A reporting agent for leadership in 20 markets. It checks and repairs its own SQL before running it. <a href="#E1" data-show-line="E1">See this work</a></p>
+        </li>
+        <li data-plate="10m">
+          <div class="find"><strong>10M+</strong> <span>screenshots, recordings and files made searchable</span></div>
+          <p class="find__note">Hybrid search for a screen-capture product, built with the 3 engineers I led. <a href="#E5" data-show-line="E5">See this work</a></p>
+        </li>
+        <li data-plate="5">
+          <div class="find"><strong>&lt;5 min</strong> <span>to onboard a tenant, down from 1&#8288;–&#8288;2&nbsp;days</span></div>
+          <p class="find__note">A multi-tenant RAG platform that verifies its citations before it answers. <a href="#E3" data-show-line="E3">See this work</a></p>
+        </li>
+        <li data-plate="2m">
+          <div class="find"><strong>2M+</strong> <span>captures a month read, transcribed and tagged</span></div>
+          <p class="find__note">The event-driven Gemini pipeline that feeds that search. <a href="#E6" data-show-line="E6">See this work</a></p>
+        </li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="layout" data-map>
+    <aside class="sidebar" aria-label="Skills">
       <div class="map__skills" id="skills">
         <h2 class="sidebar__heading">Skills</h2>
-        <p class="sidebar__hint">Pick an area or a skill to see where I've used it.</p>
+        <p class="sidebar__hint">Pick an area or a skill to see where I’ve used it.</p>
 
         <div class="lenses">
           <p class="lenses__label" id="lens-label">Areas</p>
@@ -62,6 +108,7 @@
           </ul>
         </div>
 
+        <div class="dotmap" data-dotmap aria-hidden="true"></div>
         <div class="map__status" data-map-status-bar>
           <p class="map__status-text" data-map-status aria-live="polite">Nothing highlighted yet.</p>
           <span class="map__actions">
@@ -166,34 +213,145 @@
               <li data-skill="ci-evals">Evals in CI</li>
               <li data-skill="observability">LLM observability <span class="skill__note">(Langfuse)</span></li>
               <li data-skill="frontend">Frontend and deployment</li>
-              <li data-skill="finetune">Fine-tuning <span class="skill__note">(LoRA)</span></li>
               <li data-skill="openweight">Open-weight models</li>
             </ul>
           </div>
         </details>
 
       </div>
-
-      <ul class="links">
-        <li><a href="https://github.com/Varun-Kambali">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/varunkambali">LinkedIn</a></li>
-        <li><a href="mailto:kambalivarun@gmail.com">Email</a></li>
-        <li><button type="button" class="link-button" data-theme-toggle hidden>Theme: auto</button></li>
-      </ul>
-    </header>
+    </aside>
 
     <main id="main" class="map__evidence">
-      <section class="section" id="about" aria-labelledby="about-title">
-        <h2 class="section__title" id="about-title">About</h2>
-        <div class="prose">
-          <p>I like getting to the root of things. Give me a system that is misbehaving and I'll go looking for the bottleneck that is actually causing it, and for the pattern that isn't obvious at first glance but matters to the people who use it.</p>
-          <p>I believe in a clear plan, and I also like to explore beyond it: dig a little deeper, sketch the problem out, and land on a solution that fits the problem rather than a generic one. I enjoy leading, and I enjoy a good technical conversation about architecture.</p>
-          <p>When something has my attention I get fully involved, and done isn't where I stop; the best result I can get is. I love a challenge, within reason, and I make time to enjoy life too.</p>
-          <p>I'm a Senior AI Engineer at Searce (formerly Cloudside Technologies) in Bengaluru. For 3+ years I've built LLM systems that run in production on Google Cloud: retrieval-augmented generation, agents and search for enterprise clients in SaaS, legal and travel.</p>
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 class="section__title" id="projects-title">Projects</h2>
+        <p class="section__note">I build these in my own time, in the open, and each one ships with its own evals.</p>
           <!-- sync:now:start -->
-          <p class="now" data-now data-repo="household-docs-vault">Right now I'm building <a href="#P3">Household docs vault</a>. <span class="now__commit" data-now-commit></span></p>
+          <p class="now" data-now data-repo="household-docs-vault">Right now I’m building <a href="#P3">Household docs vault</a>. <span class="now__commit" data-now-commit></span></p>
           <!-- sync:now:end -->
+
+        <div class="projects" data-role-group>
+          <!-- sync:board:start -->
+          <article class="entry entry--project" id="P2" data-evidence data-kind="project" data-project data-repo="meal-planner-agents" data-eval-row="Recipes passing every recipe check (share)">
+            <div class="visual visual--recipes" data-recipes data-src="assets/plates/recipes.json">
+              <div class="recipes__field">
+                <img src="assets/plates/recipes.svg" width="960" height="400" alt="553 dots, one for each recipe. 479 are lit: the recipes that pass every check." loading="lazy">
+              </div>
+              <div class="recipes__bar">
+                <p class="recipes__count" data-recipes-text>479 of 553 pass every check</p>
+                <div class="switch" role="group" aria-label="Who writes the week" data-recipes-switch hidden>
+                  <button type="button" data-count="46" aria-pressed="false">One model call</button>
+                  <button type="button" data-count="479" aria-pressed="true">The agents</button>
+                </div>
+              </div>
+            </div>
+            <div class="project__head">
+            <h3 class="entry__title">Meal-planner multi-agent</h3>
+            <p class="entry__status" data-pill data-status="shipped">Shipped</p>
+            <p class="entry__links"><a href="https://github.com/Varun-Kambali/meal-planner-agents">Code</a> <a href="https://varun-kambali.github.io/meal-planner-agents/">Live demo</a> <a href="https://github.com/Varun-Kambali/meal-planner-agents/blob/main/docs/case-study.md">Why I built it</a> <a href="https://github.com/Varun-Kambali/meal-planner-agents/blob/main/evals/results/summary.md">Eval results</a></p>
+            </div>
+            <div class="project__body">
+            <p class="entry__result">479 of 553 recipes pass every check, against 46 of 553 when a single model call writes the whole week. Evals gate CI, and the Langfuse traces mask every string except ids.</p>
+            <p>I follow a meal plan I wrote myself. Writing the rules was quick; finding recipes that hit each meal’s numbers, fit my kitchen and don’t repeat was the slow part. Here you enter your plan’s rules once, LangGraph agents write a week of recipes, my nutrition MCP server supplies every number, and plain Python checks each recipe and day, sending failures back for repair. Then it tracks what you actually eat against the plan.</p>
+            <div class="entry__skills">
+              <ul class="tags" aria-label="Skills it shows">
+                <li data-tag="agents">Agent pipelines</li>
+                <li data-tag="langgraph">LangGraph</li>
+                <li data-tag="mcp">MCP servers</li>
+                <li data-tag="ci-evals">Evals in CI</li>
+                <li data-tag="evalsets">Eval datasets</li>
+                <li data-tag="structured">Structured outputs</li>
+                <li data-tag="observability">LLM observability (Langfuse)</li>
+                <li data-tag="fastapi">FastAPI</li>
+                <li data-tag="sse">SSE streaming</li>
+                <li data-tag="litellm">LiteLLM</li>
+                <li data-tag="frontend">Frontend and deployment</li>
+                <li data-tag="python">Python</li>
+                <li data-tag="docker">Docker</li>
+                <li data-tag="cicd">CI/CD</li>
+              </ul>
+            </div>
+            </div>
+          </article>
+          <article class="entry entry--project" id="P3" data-evidence data-kind="project" data-project data-repo="household-docs-vault">
+            <div class="visual visual--arca">
+              <img class="arca__desk arca__desk--light" src="assets/img/arca-home.webp" width="1440" height="900" alt="Arca's home screen on a Mac: 16 things need an answer, two are due soon and one has expired." loading="lazy">
+              <img class="arca__desk arca__desk--dark" src="assets/img/arca-home-dark.webp" width="1440" height="900" alt="Arca's home screen on a Mac: 16 things need an answer, two are due soon and one has expired." loading="lazy">
+              <img class="arca__phone" src="assets/img/arca-phone.webp" width="520" height="1122" alt="Arca on a phone: asked when the vehicle policy expires, it answers 10 Oct 2027 and boxes that date on the policy page." loading="lazy">
+            </div>
+            <div class="project__head">
+            <h3 class="entry__title">Household docs vault</h3>
+            <p class="entry__status" data-pill data-status="progress">In progress</p>
+            <p class="entry__links"><a href="https://github.com/Varun-Kambali/household-docs-vault">Code</a> <a href="https://github.com/Varun-Kambali/household-docs-vault/blob/main/docs/case-study.md">Why I built it</a> <a href="https://github.com/Varun-Kambali/household-docs-vault/blob/main/evals/results/summary.md">Eval results</a></p>
+            </div>
+            <div class="project__body">
+            <p class="entry__result">On 187 synthetic test papers, 99.4% of the fields came out exactly right and none was filed wrong without a flag.</p>
+            <p>Bills, warranties and insurance policies end up scattered, renewals get missed, and people won’t upload these papers to a cloud LLM. So I’m building Arca, which runs on my Mac. Local open-weight models read each paper from one inbox and file it under the right person, it reminds me before a renewal, and a question like “when does the vehicle policy expire?” gets the date, with the page and line it came from. It works from my phone too.</p>
+            <div class="entry__skills">
+              <ul class="tags" aria-label="Skills it shows">
+                <li data-tag="openweight">Open-weight models</li>
+                <li data-tag="multimodal">Multimodal (OCR, audio, video)</li>
+                <li data-tag="structured">Structured outputs</li>
+                <li data-tag="citations">Citation verification</li>
+                <li data-tag="hybrid">Hybrid search (HNSW, RRF)</li>
+                <li data-tag="embeddings">Embeddings</li>
+                <li data-tag="evalsets">Eval datasets</li>
+                <li data-tag="ci-evals">Evals in CI</li>
+                <li data-tag="fastapi">FastAPI</li>
+                <li data-tag="frontend">Frontend and deployment</li>
+                <li data-tag="python">Python</li>
+                <li data-tag="docker">Docker</li>
+                <li data-tag="cicd">CI/CD</li>
+              </ul>
+            </div>
+            </div>
+          </article>
+          <article class="entry entry--project" id="P1" data-evidence data-kind="project" data-project data-repo="nutrition-mcp" data-eval-row="Calorie error against the dataset totals, MAPE (%)">
+            <div class="visual visual--thali">
+              <img class="thali" src="assets/plates/thali.svg" width="640" height="640" alt="A thali drawn in dots: 41 dishes in a roti and three katoris, 66 ingredients around them." loading="lazy">
+              <div class="printer" data-seen>
+              <div class="slip">
+                <p class="slip__ask">How much protein is in 2 rotis and a katori of rajma?</p>
+                <table class="slip__table">
+                  <thead>
+                    <tr><th scope="col">Portion</th><th scope="col">kcal</th><th scope="col">Protein</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">2 rotis, 80&nbsp;g</th><td>178.5</td><td>6.9 g</td></tr>
+                    <tr><th scope="row">1 katori rajma, 150&nbsp;g</th><td>158.0</td><td>7.3 g</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><th scope="row">Total</th><td>336.5</td><td><span class="marked">14.3 g</span></td></tr>
+                  </tfoot>
+                </table>
+                <p class="slip__source">Computed from USDA FoodData Central and CoFID 2021 ingredient data.</p>
+              </div>
+              </div>
+            </div>
+            <div class="project__head">
+            <h3 class="entry__title">Nutrition MCP server</h3>
+            <p class="entry__status" data-pill data-status="shipped">Shipped</p>
+            <p class="entry__links"><a href="https://github.com/Varun-Kambali/nutrition-mcp">Code</a> <a href="https://github.com/Varun-Kambali/nutrition-mcp/blob/main/docs/case-study.md">Why I built it</a> <a href="https://github.com/Varun-Kambali/nutrition-mcp/blob/main/evals/results/summary.md">Eval results</a></p>
+            </div>
+            <div class="project__body">
+            <p class="entry__result">From memory, Gemini was off by 16.0% on calories. With the server’s tools it used the computed totals on 26 of 26 questions. A CI gate checks 18 dishes against independent CoFID and USDA records, at 18.7% average calorie error.</p>
+            <p>When I asked AI assistants how much protein is in 2 rotis and a katori of rajma, I got a confident number with no source and no portion. So I built an open-source MCP server that any agent can call for sourced nutrition on 41 Indian dishes and 66 ingredients, in grams or household measures. Dish values are computed in code from USDA and CoFID ingredient data and recipes I wrote, so the model never does the arithmetic.</p>
+            <div class="entry__skills">
+              <ul class="tags" aria-label="Skills it shows">
+                <li data-tag="mcp">MCP servers</li>
+                <li data-tag="ci-evals">Evals in CI</li>
+                <li data-tag="evalsets">Eval datasets</li>
+                <li data-tag="structured">Structured outputs</li>
+                <li data-tag="python">Python</li>
+                <li data-tag="cicd">CI/CD</li>
+                <li data-tag="docker">Docker</li>
+                <li data-tag="data-pipelines">Data pipelines</li>
+              </ul>
+            </div>
+            </div>
+          </article>
+          <!-- sync:board:end -->
         </div>
+        <p class="fineprint">Updated <!-- sync:stamp:start -->22 Dec 2026<!-- sync:stamp:end -->.</p>
       </section>
 
       <section class="section" id="experience" aria-labelledby="experience-title">
@@ -207,17 +365,17 @@
 
             <article class="entry" id="E1" data-evidence data-kind="line">
               <h4 class="entry__title">Agentic NL2SQL</h4>
+              <p class="entry__figure"><strong>92%</strong> <span>execution accuracy</span></p>
               <p>Built an NL2SQL + vector-search reporting agent for executive leadership in <span class="num">20</span> markets; a self-correcting loop validates and repairs SQL before execution, reaching <span class="num">92%</span> execution accuracy on <span class="num">500+</span> evaluation questions.</p>
-              <details class="how">
-                <summary>How it works</summary>
-                <ol class="stages">
+              <div class="how" data-seen>
+                <ol class="stages" aria-label="How it works">
                   <li>Question</li>
                   <li>Generate SQL</li>
                   <li>Validate</li>
                   <li>Execute</li>
                 </ol>
                 <p class="stages__note">If validation fails, the SQL is repaired and validated again.</p>
-              </details>
+              </div>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
                   <li data-tag="nl2sql">NL2SQL</li>
@@ -234,6 +392,7 @@
 
             <article class="entry" id="E2" data-evidence data-kind="line">
               <h4 class="entry__title">Config-driven ingestion</h4>
+              <p class="entry__figure"><strong>&lt;1 min</strong> <span>to add a market</span></p>
               <p>Designed a declarative, partitioned BigQuery ingestion engine across the same <span class="num">20</span> markets, cutting new-market onboarding from multi-day code deployments to a config change applied in under <span class="num">1 minute</span>.</p>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
@@ -245,16 +404,16 @@
 
             <article class="entry" id="E3" data-evidence data-kind="line">
               <h4 class="entry__title">Multi-tenant RAG</h4>
+              <p class="entry__figure"><strong>&lt;5 min</strong> <span>to onboard a tenant</span></p>
               <p>Architected a FastAPI + PostgreSQL platform with Azure AD SSO and a 4-stage agent pipeline (routing, datastore selection, grounded synthesis, citation verification), cutting tenant onboarding from 1–2 days to under <span class="num">5 minutes</span>.</p>
-              <details class="how">
-                <summary>How it works</summary>
-                <ol class="stages">
+              <div class="how" data-seen>
+                <ol class="stages" aria-label="How it works">
                   <li>Routing</li>
                   <li>Datastore selection</li>
                   <li>Grounded synthesis</li>
                   <li>Citation verification</li>
                 </ol>
-              </details>
+              </div>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
                   <li data-tag="rag">RAG</li>
@@ -275,6 +434,7 @@
 
             <article class="entry" id="E4" data-evidence data-kind="line">
               <h4 class="entry__title">Long-document indexing</h4>
+              <p class="entry__figure"><strong>10K+</strong> <span>documents indexed</span></p>
               <p>Built a Cloud Run indexing service that processed <span class="num">10K+</span> enterprise documents, with chapter-aware chunking for <span class="num">1,000+</span> page technical manuals and fuzzy metadata extraction to reduce manual data preparation.</p>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
@@ -297,16 +457,16 @@
 
             <article class="entry" id="E5" data-evidence data-kind="line">
               <h4 class="entry__title">Hybrid search over 10M+ assets</h4>
+              <p class="entry__figure"><strong>10M+</strong> <span>assets searchable</span></p>
               <p>Led <span class="num">3</span> engineers building search for a screen-capture SaaS; migrated to PostgreSQL/PGVector with keyword-weighted hybrid ranking (HNSW + weighted RRF).</p>
-              <details class="how">
-                <summary>How it works</summary>
-                <ol class="stages">
+              <div class="how" data-seen>
+                <ol class="stages" aria-label="How it works">
                   <li>Query</li>
                   <li>HNSW vector search + keyword search</li>
                   <li>Weighted RRF</li>
                   <li>Ranked results</li>
                 </ol>
-              </details>
+              </div>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
                   <li data-tag="hybrid">Hybrid search (HNSW, RRF)</li>
@@ -320,17 +480,17 @@
 
             <article class="entry" id="E6" data-evidence data-kind="line">
               <h4 class="entry__title">Multimodal enrichment</h4>
+              <p class="entry__figure"><strong>2M+</strong> <span>captures a month</span></p>
               <p>Built the event-driven Gemini pipeline behind that search (Pub/Sub, Cloud Functions, BigQuery), processing <span class="num">2M+</span> captures/month with OCR, diarized transcription and metadata extraction for screenshots, audio and video.</p>
-              <details class="how">
-                <summary>How it works</summary>
-                <ol class="stages">
+              <div class="how" data-seen>
+                <ol class="stages" aria-label="How it works">
                   <li>New capture</li>
                   <li>Pub/Sub</li>
                   <li>Cloud Functions</li>
-                  <li>Gemini: OCR, diarized transcription, metadata</li>
+                  <li>Gemini extraction</li>
                   <li>BigQuery</li>
                 </ol>
-              </details>
+              </div>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
                   <li data-tag="multimodal">Multimodal (OCR, audio, video)</li>
@@ -346,16 +506,16 @@
 
             <article class="entry" id="E7" data-evidence data-kind="line">
               <h4 class="entry__title">LLM evaluation platform</h4>
+              <p class="entry__figure"><strong>5+</strong> <span>models side by side</span></p>
               <p>Built an async Python tool (Streamlit, LiteLLM) that benchmarks <span class="num">5+</span> models in parallel with a Gemini Flash LLM-as-judge on <span class="num">4</span> criteria plus latency and token cost; became the AI team’s standard for model selection.</p>
-              <details class="how">
-                <summary>How it works</summary>
-                <ol class="stages">
+              <div class="how" data-seen>
+                <ol class="stages" aria-label="How it works">
                   <li>Same prompts</li>
-                  <li>5+ models in parallel (LiteLLM)</li>
-                  <li>Gemini Flash judge on 4 criteria, plus latency and token cost</li>
-                  <li>Side-by-side comparison (Streamlit)</li>
+                  <li>5+ models in parallel</li>
+                  <li>Gemini Flash judge</li>
+                  <li>Side-by-side comparison</li>
                 </ol>
-              </details>
+              </div>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
                   <li data-tag="judge">LLM-as-judge</li>
@@ -371,6 +531,7 @@
 
             <article class="entry" id="E8" data-evidence data-kind="line">
               <h4 class="entry__title">Gemini Enterprise</h4>
+              <p class="entry__figure"><strong>100+</strong> <span>tables, one question box</span></p>
               <p>Led discovery, design and delivery of an MVP with 1st/3rd-party connectors and a custom BigQuery natural-language analytics agent over <span class="num">10</span> datasets (<span class="num">100+</span> tables); converted into a production engagement.</p>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
@@ -386,6 +547,7 @@
 
             <article class="entry" id="E9" data-evidence data-kind="line">
               <h4 class="entry__title">Anomaly detection (classical ML)</h4>
+              <p class="entry__figure"><strong>300M+</strong> <span>NetFlow records</span></p>
               <p>Built NetFlow anomaly detection on Vertex AI Pipelines over <span class="num">300M+</span> records using distributed Isolation Forests with Random Forest surrogates for per-alert explainability, reducing false-positive alerts.</p>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
@@ -406,15 +568,15 @@
 
             <article class="entry" id="E10a" data-evidence data-kind="line">
               <h4 class="entry__title">Logo generation pipeline</h4>
+              <p class="entry__figure"><strong>500+</strong> <span>logos a day</span></p>
               <p>Shipped a logo pipeline: Gemini structured-JSON prompt decomposition, Imagen 2 batch generation and a multimodal quality filter, producing <span class="num">500+</span> logos/day.</p>
-              <details class="how">
-                <summary>How it works</summary>
-                <ol class="stages">
+              <div class="how" data-seen>
+                <ol class="stages" aria-label="How it works">
                   <li>Gemini: prompt into structured JSON</li>
                   <li>Imagen 2 batch generation</li>
                   <li>Multimodal quality filter</li>
                 </ol>
-              </details>
+              </div>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
                   <li data-tag="gemini">Gemini</li>
@@ -427,6 +589,7 @@
 
             <article class="entry" id="E10b" data-evidence data-kind="line">
               <h4 class="entry__title">Recruitment evaluation platform</h4>
+              <p class="entry__figure"><strong>200+</strong> <span>candidate assessments</span></p>
               <p>Shipped a recruitment platform with adaptive questionnaires, video behavioural analysis and embedding-based candidate–role matching, across <span class="num">200+</span> candidate assessments.</p>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
@@ -440,104 +603,56 @@
         </section>
       </section>
 
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <h2 class="section__title" id="projects-title">Open-source projects</h2>
-        <p class="section__note">I build these in my own time, and each one ships with its own evals.</p>
-
-        <div class="role role--projects" data-role-group>
-          <!-- sync:board:start -->
-          <article class="entry entry--project" id="P1" data-evidence data-kind="project" data-project data-repo="nutrition-mcp" data-eval-row="Calorie error against the dataset totals, MAPE (%)">
-            <h3 class="entry__title">Nutrition MCP server</h3>
-            <p class="entry__status" data-pill data-status="shipped">Shipped</p>
-            <p>When I asked AI assistants how much protein is in 2 rotis and a katori of rajma, I got a confident number with no source and no portion. So I built an open-source MCP server that any agent can call for sourced nutrition on 41 Indian dishes and 66 ingredients, in grams or household measures. Dish values are computed in code from USDA and CoFID ingredient data and recipes I wrote, so the model never does the arithmetic.</p>
-            <p class="entry__result">From memory, Gemini was off by 16.0% on calories. With the server's tools it used the computed totals on 26 of 26 questions. A CI gate checks 18 dishes against independent CoFID and USDA records, at 18.7% average calorie error.</p>
-            <p class="entry__links"><a href="https://github.com/Varun-Kambali/nutrition-mcp">Code</a> · <a href="https://github.com/Varun-Kambali/nutrition-mcp/blob/main/docs/case-study.md">Why I built it</a> · <a href="https://github.com/Varun-Kambali/nutrition-mcp/blob/main/evals/results/summary.md">Eval results</a></p>
-            <div class="entry__skills">
-              <ul class="tags" aria-label="Skills it shows">
-                <li data-tag="mcp">MCP servers</li>
-                <li data-tag="ci-evals">Evals in CI</li>
-                <li data-tag="evalsets">Eval datasets</li>
-                <li data-tag="structured">Structured outputs</li>
-                <li data-tag="python">Python</li>
-                <li data-tag="cicd">CI/CD</li>
-                <li data-tag="docker">Docker</li>
-                <li data-tag="data-pipelines">Data pipelines</li>
-              </ul>
-            </div>
-          </article>
-          <article class="entry entry--project" id="P2" data-evidence data-kind="project" data-project data-repo="meal-planner-agents" data-eval-row="Recipes passing every recipe check (share)">
-            <h3 class="entry__title">Meal-planner multi-agent</h3>
-            <p class="entry__status" data-pill data-status="shipped">Shipped</p>
-            <p>I follow a meal plan I wrote myself. Writing the rules was quick; finding recipes that hit each meal's numbers, fit my kitchen and don't repeat was the slow part. Here you enter your plan's rules once, LangGraph agents write a week of recipes, my nutrition MCP server supplies every number, and plain Python checks each recipe and day, sending failures back for repair. Then it tracks what you actually eat against the plan.</p>
-            <p class="entry__result">479 of 553 recipes pass every check, against 46 of 553 when a single model call writes the whole week. Evals gate CI, and the Langfuse traces mask every string except ids.</p>
-            <p class="entry__links"><a href="https://github.com/Varun-Kambali/meal-planner-agents">Code</a> · <a href="https://varun-kambali.github.io/meal-planner-agents/">Live demo</a> · <a href="https://github.com/Varun-Kambali/meal-planner-agents/blob/main/docs/case-study.md">Why I built it</a> · <a href="https://github.com/Varun-Kambali/meal-planner-agents/blob/main/evals/results/summary.md">Eval results</a></p>
-            <div class="entry__skills">
-              <ul class="tags" aria-label="Skills it shows">
-                <li data-tag="agents">Agent pipelines</li>
-                <li data-tag="langgraph">LangGraph</li>
-                <li data-tag="mcp">MCP servers</li>
-                <li data-tag="ci-evals">Evals in CI</li>
-                <li data-tag="evalsets">Eval datasets</li>
-                <li data-tag="structured">Structured outputs</li>
-                <li data-tag="observability">LLM observability (Langfuse)</li>
-                <li data-tag="fastapi">FastAPI</li>
-                <li data-tag="sse">SSE streaming</li>
-                <li data-tag="litellm">LiteLLM</li>
-                <li data-tag="frontend">Frontend and deployment</li>
-                <li data-tag="python">Python</li>
-                <li data-tag="docker">Docker</li>
-                <li data-tag="cicd">CI/CD</li>
-              </ul>
-            </div>
-          </article>
-          <article class="entry entry--project" id="P3" data-evidence data-kind="project" data-project data-repo="household-docs-vault">
-            <h3 class="entry__title">Household docs vault</h3>
-            <p class="entry__status" data-pill data-status="progress">In progress</p>
-            <p>Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM. I'm building a vault that runs on my Mac: it files them from one inbox, pulls out the key fields, reminds me before things expire and answers questions with citations.</p>
-            <p class="entry__result">Latest eval: Type accuracy · 100.0%.</p>
-            <p class="entry__links"><a href="https://github.com/Varun-Kambali/household-docs-vault">Code</a> · <a href="https://github.com/Varun-Kambali/household-docs-vault/blob/main/docs/case-study.md">Why I built it</a> · <a href="https://github.com/Varun-Kambali/household-docs-vault/blob/main/evals/results/summary.md">Eval results</a></p>
-            <div class="entry__skills">
-              <ul class="tags" aria-label="Skills it shows">
-                <li data-tag="finetune">Fine-tuning (LoRA)</li>
-                <li data-tag="openweight">Open-weight models</li>
-                <li data-tag="multimodal">Multimodal (OCR, audio, video)</li>
-                <li data-tag="structured">Structured outputs</li>
-                <li data-tag="citations">Citation verification</li>
-                <li data-tag="hybrid">Hybrid search (HNSW, RRF)</li>
-                <li data-tag="embeddings">Embeddings</li>
-                <li data-tag="evalsets">Eval datasets</li>
-                <li data-tag="ci-evals">Evals in CI</li>
-                <li data-tag="fastapi">FastAPI</li>
-                <li data-tag="frontend">Frontend and deployment</li>
-                <li data-tag="python">Python</li>
-                <li data-tag="docker">Docker</li>
-                <li data-tag="cicd">CI/CD</li>
-              </ul>
-            </div>
-          </article>
-          <!-- sync:board:end -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <h2 class="section__title" id="about-title">About</h2>
+        <div class="prose">
+          <p class="prose__lead">I like getting to the root of things. Give me a system that is misbehaving and I’ll go looking for the bottleneck that is actually causing it, and for the pattern that isn’t obvious at first glance but matters to the people who use it.</p>
+          <p>I believe in a clear plan, and I also like to explore beyond it: dig a little deeper, sketch the problem out, and land on a solution that fits the problem rather than a generic one. I enjoy leading, and I enjoy a good technical conversation about architecture.</p>
+          <p>When something has my attention I get fully involved, and done isn’t where I stop; the best result I can get is. I love a challenge, within reason, and I make time to enjoy life too.</p>
+          <p>I’m a Senior AI Engineer at Searce (formerly Cloudside Technologies) in Bengaluru. For 3+ years I’ve built LLM systems that run in production on Google Cloud: retrieval-augmented generation, agents and search for enterprise clients in SaaS, legal and travel.</p>
         </div>
-        <p class="fineprint">Updated <!-- sync:stamp:start -->2 Dec 2026<!-- sync:stamp:end -->.</p>
       </section>
 
       <section class="section" id="credentials" aria-labelledby="credentials-title">
         <h2 class="section__title" id="credentials-title">Credentials</h2>
-        <ul class="plain-list">
-          <li><a href="https://www.credly.com/badges/fc7321c1-5f35-4efa-bbdc-9a7fc50a396c/public_url">Google Cloud Professional Machine Learning Engineer</a></li>
-          <li><a href="https://www.credly.com/badges/f01c5619-78fe-4579-b777-d2562682709d/public_url">Google Cloud Professional Data Engineer</a></li>
-          <li><a href="https://www.credly.com/badges/f5f99e6d-0f08-45de-b012-68b6bdfeef9e/public_url">Google Cloud Partner Specialist: Gemini Enterprise Deployment</a></li>
-          <li><a href="https://www.credly.com/badges/9c00a470-a883-4dbb-b8cf-a7c9ab90938d/public_url">Google Cloud Partner Specialist: Gemini Enterprise Agent Development</a></li>
-          <li><a href="https://www.credly.com/badges/3fbe6b0c-df1b-4581-9262-d668d5edcb5f/public_url">Anthropic: Claude Certified Architect – Foundations</a></li>
-        </ul>
-        <p class="education"><strong>B.E. Computer Science</strong>, Kammavari Sangha Institute of Technology (KSIT), Bengaluru, Aug 2019 – Sep 2023. 1st place at the National Conference Project Exhibition (<span class="num">100+</span> teams) for an AI-based food adulteration detection and sorting system.</p>
+        <div class="credentials">
+          <h3>Awards</h3>
+          <ul class="plain-list">
+            <li>Core Contributor Award 2025, Cloudside</li>
+            <li>Performer of the Month, March 2024, Cloudside</li>
+            <li>1st place, National Conference Project Exhibition (100+ teams), for an AI-based food adulteration detection and sorting system</li>
+          </ul>
+          <h3>Certifications</h3>
+          <ul class="plain-list">
+            <li><a href="https://www.credly.com/badges/fc7321c1-5f35-4efa-bbdc-9a7fc50a396c/public_url">Google Cloud Professional Machine Learning Engineer</a></li>
+            <li><a href="https://www.credly.com/badges/f01c5619-78fe-4579-b777-d2562682709d/public_url">Google Cloud Professional Data Engineer</a></li>
+            <li><a href="https://www.credly.com/badges/f5f99e6d-0f08-45de-b012-68b6bdfeef9e/public_url">Google Cloud Partner Specialist: Gemini Enterprise Deployment</a></li>
+            <li><a href="https://www.credly.com/badges/9c00a470-a883-4dbb-b8cf-a7c9ab90938d/public_url">Google Cloud Partner Specialist: Gemini Enterprise Agent Development</a></li>
+            <li><a href="https://www.credly.com/badges/3fbe6b0c-df1b-4581-9262-d668d5edcb5f/public_url">Anthropic: Claude Certified Architect – Foundations</a></li>
+          </ul>
+          <h3>Education</h3>
+          <p>B.E. Computer Science, Kammavari Sangha Institute of Technology (KSIT), Bengaluru, Aug 2019 – Sep 2023</p>
+        </div>
       </section>
-
-      <footer class="site-footer">
-        <p>The best way to reach me is <a href="mailto:kambalivarun@gmail.com">kambalivarun@gmail.com</a>. <a href="https://github.com/Varun-Kambali/varun-kambali.github.io">Site source</a>.</p>
-      </footer>
     </main>
 
     <svg class="map__connectors" data-connectors aria-hidden="true" focusable="false"></svg>
   </div>
+
+  <footer class="foot" id="contact">
+    <div class="foot__inner">
+      <img class="foot__plate" data-seen src="assets/plates/hi.svg" width="640" height="640" alt="" loading="lazy">
+      <div>
+        <h2 class="foot__title">Got a system that is misbehaving?</h2>
+        <p class="foot__line">The best way to reach me is email.</p>
+        <p class="foot__mail"><a href="mailto:kambalivarun@gmail.com">kambalivarun@gmail.com</a></p>
+        <ul class="hero__links">
+          <li><a href="https://github.com/Varun-Kambali">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/varunkambali">LinkedIn</a></li>
+          <li><a href="https://github.com/Varun-Kambali/varun-kambali.github.io">Site source</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

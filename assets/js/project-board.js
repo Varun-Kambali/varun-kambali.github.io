@@ -64,12 +64,14 @@ async function fill(card) {
     a.href = meta.body.html_url;
     a.textContent = "Code";
     p.append(a);
-    card.querySelector(".entry__skills")?.before(p);
+    card.querySelector(".project__head")?.append(p);
   }
 
-  const release = await fetchCached(`https://api.github.com/repos/${OWNER}/${repo}/releases/latest`, "json");
+  // The list, not /latest: a repo with no release yet answers with an empty list instead of a 404.
+  const releases = await fetchCached(`https://api.github.com/repos/${OWNER}/${repo}/releases?per_page=5`, "json");
+  const release = releases.ok && Array.isArray(releases.body) ? releases.body.find((r) => !r.prerelease) : null;
   const pill = card.querySelector("[data-pill]");
-  if (pill && release.ok && isV1OrLater(release.body.tag_name)) {
+  if (pill && release && isV1OrLater(release.tag_name)) {
     pill.dataset.status = "shipped";
     pill.textContent = "Shipped";
   }
@@ -88,10 +90,12 @@ async function fillNow() {
   const strip = document.querySelector("[data-now][data-repo]");
   const slotEl = strip?.querySelector("[data-now-commit]");
   if (!slotEl) return;
-  const result = await fetchCached(`https://api.github.com/repos/${OWNER}/${strip.dataset.repo}/commits?per_page=1`, "json");
-  const latest = result.ok && Array.isArray(result.body) ? result.body[0] : null;
+  const result = await fetchCached(`https://api.github.com/repos/${OWNER}/${strip.dataset.repo}/commits?per_page=15`, "json");
+  // A merge commit's message names a branch, not the change, so take the newest real one.
+  const latest = result.ok && Array.isArray(result.body) ? result.body.find((c) => !/^Merge /.test(c.commit.message)) : null;
   if (!latest) return;
-  const message = latest.commit.message.split("\n")[0];
+  // "fix(web): say when…" reads as "Say when…"
+  const message = latest.commit.message.split("\n")[0].replace(/^\w+(\([^)]*\))?!?:\s*/, "").replace(/^\w/, (c) => c.toUpperCase());
   slotEl.textContent = `Latest commit ${since(latest.commit.committer.date)}: “${message}”.`;
 }
 
