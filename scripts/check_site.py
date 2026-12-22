@@ -9,7 +9,7 @@ Evidence map integrity:
   - every hiring lens names known skills, and every career step points at a role
 Page hygiene:
   - ids are unique and every in-page link (#id) has a target
-  - external links use https; images have alt text
+  - external links use https; images have an alt attribute (empty for decoration)
 Public safety (the repo and the site are public):
   - no phone numbers and no mention of retired projects
 
@@ -50,7 +50,7 @@ class SiteParser(HTMLParser):
             self.ids.append(a["id"] or "")
         if tag == "a" and a.get("href"):
             self.hrefs.append(a["href"] or "")
-        if tag == "img" and not a.get("alt"):
+        if tag == "img" and a.get("alt") is None:
             self.images_without_alt += 1
         if "data-skill" in a and tag == "li":
             self.skills[a["data-skill"] or ""] = a.get("data-listed")

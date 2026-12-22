@@ -114,6 +114,27 @@
     });
   }
 
+  // A small map of the whole page: one dot per piece of work, lit when it matches.
+  const dotmap = map.querySelector("[data-dotmap]");
+  const dots = new Map(cards.map((card) => {
+    const dot = document.createElement("span");
+    dot.className = card.dataset.kind === "project" ? "dotmap__dot dotmap__dot--project" : "dotmap__dot";
+    dotmap?.append(dot);
+    return [card, dot];
+  }));
+
+  // "See this work" in the hero highlights the line it points to. The caption is redrawn when
+  // the number changes, so the listener sits on the document.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("[data-show-line]");
+    const card = link && cards.find((c) => c.id === link.dataset.showLine);
+    if (!card || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    select("card", card.id);
+    card.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    card.querySelector(".entry__title button")?.focus({ preventScroll: true });
+  });
+
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const kinds = { skill: "skill", card: "line", lens: "lens", role: "role" };
 
@@ -134,6 +155,7 @@
     for (const { button } of [...lenses.values(), ...roles.values()]) button.setAttribute("aria-pressed", "false");
     for (const card of cards) {
       card.classList.remove("is-match", "is-dim", "is-selected");
+      dots.get(card).classList.remove("is-lit");
       const titleButton = card.querySelector(".entry__title button");
       if (titleButton) titleButton.setAttribute("aria-pressed", "false");
       for (const b of card.querySelectorAll(".tags button")) b.classList.remove("is-active");
@@ -147,6 +169,7 @@
       const isMatch = matches.includes(card);
       card.classList.toggle("is-match", isMatch);
       card.classList.toggle("is-dim", !isMatch);
+      dots.get(card).classList.toggle("is-lit", isMatch);
     }
     if (related) {
       for (const [id, chip] of chips) {

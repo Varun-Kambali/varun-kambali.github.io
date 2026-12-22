@@ -12,7 +12,21 @@
       "result": "From memory, Gemini was off by 16.0% on calories. With the server's tools it used the computed totals on 26 of 26 questions. A CI gate checks 18 dishes against independent CoFID and USDA records, at 18.7% average calorie error.",
       "measures": "Calorie, protein and carbohydrate error with and without the tools, and computed dish values against independent references",
       "evalRow": "Calorie error against the dataset totals, MAPE (%)",
-      "skills": ["mcp", "ci-evals", "evalsets", "structured", "python", "cicd", "docker", "data-pipelines"]
+      "skills": [
+        "mcp",
+        "ci-evals",
+        "evalsets",
+        "structured",
+        "python",
+        "cicd",
+        "docker",
+        "data-pipelines"
+      ],
+      "order": 3,
+      "picture": {
+        "src": "assets/thali.svg",
+        "alt": "A thali drawn in 107 dots, 41 dishes and 66 ingredients, beside the answer to one question: 2 rotis and a katori of rajma hold 14.3 g of protein."
+      }
     },
     {
       "id": "P2",
@@ -25,18 +39,51 @@
       "result": "479 of 553 recipes pass every check, against 46 of 553 when a single model call writes the whole week. Evals gate CI, and the Langfuse traces mask every string except ids.",
       "measures": "Share of recipes passing every recipe check, single call vs the agent pipeline",
       "evalRow": "Recipes passing every recipe check (share)",
-      "skills": ["agents", "langgraph", "mcp", "ci-evals", "evalsets", "structured", "observability", "fastapi", "litellm", "frontend", "python", "docker", "cicd"]
+      "skills": [
+        "agents",
+        "langgraph",
+        "mcp",
+        "ci-evals",
+        "evalsets",
+        "structured",
+        "observability",
+        "fastapi",
+        "litellm",
+        "frontend",
+        "python",
+        "docker",
+        "cicd"
+      ],
+      "order": 1,
+      "picture": {
+        "src": "assets/recipes.svg",
+        "alt": "Two fields of 553 dots, one dot per recipe. With one model call 46 are lit; with the agents 479 are."
+      }
     },
     {
       "id": "P3",
       "repo": "household-docs-vault",
       "title": "Household docs vault",
-      "status": "planned",
+      "status": "progress",
       "tagline": "Private document AI that runs locally: field extraction, expiry reminders and cited answers, on a LoRA-fine-tuned open-weight model.",
       "summary": "Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM.",
-      "story": "Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM. I'm building a vault that runs on my Mac: it files them from one inbox, pulls out the key fields, reminds me before things expire and answers questions with citations.",
+      "story": "Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM. So I'm building Arca, which runs on my Mac. Local open-weight models read each paper from one inbox and file it under the right person, it reminds me before a renewal, and a question like \"when does the vehicle policy expire?\" gets the date, with the page and line it came from. It works from my phone too.",
       "measures": "Field-level F1, fine-tuned model vs Gemini Flash",
-      "skills": ["finetune", "openweight", "rag", "citations", "structured", "fastapi", "docker", "frontend"]
+      "skills": [
+        "openweight",
+        "rag",
+        "citations",
+        "structured",
+        "fastapi",
+        "docker",
+        "frontend"
+      ],
+      "order": 2,
+      "picture": {
+        "src": "https://raw.githubusercontent.com/Varun-Kambali/household-docs-vault/main/docs/images/arca-phone.png",
+        "alt": "Arca on a phone, on a made-up household: Home, a question answered with the date boxed on the policy page, Add, and Coming up."
+      },
+      "result": "On 187 synthetic test papers, 99.4% of the fields came out exactly right and none was filed wrong without a flag."
     }
   ]
 }
