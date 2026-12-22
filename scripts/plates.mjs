@@ -283,14 +283,14 @@ export function nameDots(width, height, size, seed = 5) {
   return pack({ width, height, inside: box(width, height), figure, seed, radii: [12, 10, 8.5, 7, 5.8, 4.8, 3.9, 3.1], tries: 16000 });
 }
 
-// A figure that sinks into the green and surfaces again, left to right, once a cycle. For the
+// A figure that sinks into the green and surfaces again, left to right, a few times over, then rests. For the
 // README, where an image can only move by itself. It starts out visible, so it can be read at
 // once, and with reduced motion it stays that way. `moves` picks the dots that take part and
 // `hold` is how much of the cycle they stay under, in percent.
 const BANDS = 16;
-function surfacing(dots, width, { cycle = 11, wait = 0.4, step = 0.09, hold = 3, moves = (d) => d.on, fill = fillOf, from = PALETTE.ground[1] } = {}) {
+function surfacing(dots, width, { cycle = 11, times = 4, wait = 0.4, step = 0.09, hold = 3, moves = (d) => d.on, fill = fillOf, from = PALETTE.ground[1] } = {}) {
   const delays = Array.from({ length: BANDS }, (_, i) => `.d${i}{animation-delay:${(wait + i * step).toFixed(2)}s}`).join("");
-  const style = `<style>@media (prefers-reduced-motion:no-preference){.s{animation:s ${cycle}s ease-in-out infinite}@keyframes s{0%,${hold + 11}%,100%{fill:var(--c)}4%,${hold + 4}%{fill:${from}}}${delays}}</style>`;
+  const style = `<style>@media (prefers-reduced-motion:no-preference){.s{animation:s ${cycle}s ease-in-out ${times}}@keyframes s{0%,${hold + 11}%,100%{fill:var(--c)}4%,${hold + 4}%{fill:${from}}}${delays}}</style>`;
   const still = [];
   const groups = new Map();
   for (const d of dots) {
@@ -347,7 +347,7 @@ function thaliReadme(dots, bowls) {
     return `<g ${mono} font-size="24" ${extra}><text x="${x + 34}" y="${cy}">${label}</text><text x="${x + 420}" y="${cy}" text-anchor="end">${kcal}</text><text x="${x + w - 34}" y="${cy}" text-anchor="end">${protein}</text></g>`;
   };
   const teeth = Array.from({ length: 19 }, (_, i) => `<circle cx="${x + 20 + i * 30}" cy="${y + h}" r="8" fill="${FIELD}"/>`).join("");
-  const style = `<style>@media (prefers-reduced-motion:no-preference){.p{animation:p 15s 1.5s infinite}@keyframes p{0%,100%{transform:none}3%{transform:translateY(-${h + 10}px);animation-timing-function:steps(6)}9%{transform:translateY(-${h * 0.52}px)}11%{transform:translateY(-${h * 0.52}px);animation-timing-function:steps(7)}17%{transform:none}}}</style>`;
+  const style = `<style>@media (prefers-reduced-motion:no-preference){.p{animation:p 15s 1.5s 4}@keyframes p{0%,100%{transform:none}3%{transform:translateY(-${h + 10}px);animation-timing-function:steps(6)}9%{transform:translateY(-${h * 0.52}px)}11%{transform:translateY(-${h * 0.52}px);animation-timing-function:steps(7)}17%{transform:none}}}</style>`;
   return page(1280, 480, "How much protein is in 2 rotis and a katori of rajma? 14.3 g, from 6.9 g and 7.3 g", `${style}
 <rect width="1280" height="480" fill="${FIELD}"/>
 <g transform="translate(80 24) scale(0.675)">${bowls}${circles(dots)}</g>

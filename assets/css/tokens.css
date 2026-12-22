@@ -6,10 +6,17 @@
   /* The green field behind the plates. It is the same in both themes, so a plate never changes. */
   --field: #12291F;
   --field-raised: #1B3A2D;
-  --field-line: #3D7861;
+  --field-line: #45866D;
   --field-text: #F2F5EC;
   --field-muted: #B4C4B9;
   --dot: #FBD24E;
+
+  /* The printed answer is paper: also the same in both themes */
+  --paper: #FDFEFB;
+  --paper-text: #14211B;
+  --paper-muted: #4B5A52;
+  --paper-line: #76847B;
+  --paper-marker: #FDE68A;
 
   --color-bg: #F7F8F3;
   --color-surface: #FDFEFB;
@@ -35,6 +42,7 @@
   --text-lg: 1.3125rem;
   --text-xl: 1.625rem;
   --text-2xl: 2.25rem;
+  --text-3xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
   --text-name: clamp(3rem, 1.6rem + 5.6vw, 5.75rem);
 
   --space-xs: 0.25rem;
@@ -45,6 +53,7 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
   --space-4xl: 6rem;
+  --space-5xl: 8rem;
 
   /* Smallest hit area: 44px under a finger, 32px under a mouse (WCAG 2.5.8 asks for 24px) */
   --target-min: 2rem;

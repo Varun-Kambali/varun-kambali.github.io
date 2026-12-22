@@ -338,7 +338,7 @@
       await navigator.clipboard.writeText(window.location.href);
       statusText.textContent = `${statusText.textContent} Link copied.`;
     } catch (e) {
-      statusText.textContent = "Couldn't copy here; copy the address bar instead.";
+      statusText.textContent = "Couldn’t copy here; copy the address bar instead.";
     }
   });
 

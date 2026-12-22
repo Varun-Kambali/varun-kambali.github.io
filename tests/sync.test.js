@@ -165,10 +165,10 @@ test("an API failure stops the run instead of blanking the cards", async () => {
 
 test("the right-now line follows the project in progress, then the next one", async () => {
   const inProgress = renderSite(site, await collect(config, fixture()), "Varun-Kambali", "2026-11-01");
-  assert.match(inProgress, /<p class="now" data-now data-repo="meal-planner-agents">Right now I'm building <a href="#P2">Meal-planner multi-agent<\/a>\./);
+  assert.match(inProgress, /<p class="now" data-now data-repo="meal-planner-agents">Right now I’m building <a href="#P2">Meal-planner multi-agent<\/a>\./);
   const later = { ...config, projects: config.projects.map((p) => ({ ...p, status: { P1: "shipped", P2: "shipped", P3: "next" }[p.id] })) };
   const html = renderSite(site, await collect(later, fixture()), "Varun-Kambali", "2026-11-01");
-  assert.match(html, /<p class="now" data-now data-repo="household-docs-vault">Next I'm building <a href="#P3">Household docs vault<\/a>\./);
+  assert.match(html, /<p class="now" data-now data-repo="household-docs-vault">Next I’m building <a href="#P3">Household docs vault<\/a>\./);
 });
 
 test("a case study in the repo is linked from the site entry and the README", async () => {

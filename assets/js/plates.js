@@ -253,7 +253,7 @@ async function recipes(root) {
       press(buttons, button);
       const count = Number(button.dataset.count);
       plate.show(targets(count));
-      text.textContent = `${count} of ${data.dots.length} recipes pass every check.`;
+      text.textContent = `${count} of ${data.dots.length} pass every check`;
     });
   }
   group.hidden = false;

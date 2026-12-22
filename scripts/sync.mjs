@@ -259,7 +259,7 @@ export function skillLabels(html) {
 function nowLine(projects) {
   const p = projects.find((x) => x.status === "progress") || projects.find((x) => x.status === "next");
   if (!p) return "";
-  const lead = p.status === "progress" ? "Right now I'm building" : "Next I'm building";
+  const lead = p.status === "progress" ? "Right now I’m building" : "Next I’m building";
   return `          <p class="now" data-now data-repo="${esc(p.repo)}">${lead} <a href="#${p.id}">${esc(p.title)}</a>. <span class="now__commit" data-now-commit></span></p>`;
 }
 

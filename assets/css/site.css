@@ -67,7 +67,7 @@ a:active { text-decoration-color: currentColor; text-decoration-thickness: 2px; 
   z-index: 10;
   background: var(--field-text);
   color: var(--field);
-  padding-inline: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
 }
 .skip-link:focus { top: var(--space-sm); }
@@ -131,20 +131,25 @@ a:active { text-decoration-color: currentColor; text-decoration-thickness: 2px; 
   bottom: 0;
   width: 6px;
   height: 6px;
-  margin-left: -3px;
+  translate: -50% 0;
   border-radius: 50%;
   background: var(--dot);
   transform: scale(0);
   transition: transform var(--duration-base) var(--ease-out);
 }
 .nav a[aria-current="true"]::after { transform: scale(1); }
-.topbar__theme { color: var(--field-muted); text-decoration-color: var(--field-line); min-width: 6.5rem; text-align: right; }
+.topbar__theme { color: var(--field-muted); text-decoration-color: var(--field-line); min-width: 6.5rem; text-align: right; white-space: nowrap; }
 .topbar__theme:hover { color: var(--field-text); }
 @media (max-width: 40rem) {
   .topbar { gap: var(--space-md); padding-inline: var(--space-md); }
   .topbar__name { display: none; }
   .nav { gap: var(--space-md); margin-left: 0; margin-right: auto; }
   .topbar__theme { min-width: 0; font-size: var(--text-xs); }
+}
+@media (max-width: 22.5rem) {
+  .topbar { gap: var(--space-sm); padding-inline: var(--space-sm); }
+  .nav { gap: var(--space-sm); }
+  .nav a { font-size: var(--text-xs); }
 }
 
 /* Hero: the dark field. Name and words on the left, the plate on the right, four finds below. */
@@ -180,7 +185,7 @@ a:active { text-decoration-color: currentColor; text-decoration-thickness: 2px; 
 .hero a { color: var(--field-text); text-decoration-color: var(--field-line); }
 .hero a:hover { text-decoration-color: currentColor; }
 [data-show-line] { white-space: nowrap; }
-.hero__motion { color: var(--field-muted); font-size: var(--text-xs); text-decoration-color: var(--field-line); }
+.hero__motion { margin-top: var(--space-xs); color: var(--field-muted); font-size: var(--text-xs); text-decoration-color: var(--field-line); }
 .hero__motion:hover { color: var(--field-text); }
 
 .finds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
@@ -190,19 +195,20 @@ a:active { text-decoration-color: currentColor; text-decoration-thickness: 2px; 
 .find__note { font-size: var(--text-sm); color: var(--field-muted); }
 button.find { position: relative; padding-left: var(--space-lg); cursor: pointer; }
 /* The dot beside a find is the control's state: hollow, or filled with the plate's yellow */
-button.find::before {
+button.find strong::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: calc(var(--space-sm) + 0.52rem);
+  left: calc(-1 * var(--space-lg));
+  top: 50%;
+  translate: 0 -50%;
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
   border: 2px solid var(--field-line);
   transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
 }
-button.find:hover::before { border-color: var(--dot); }
-button.find[aria-pressed="true"]::before { background: var(--dot); border-color: var(--dot); transform: scale(1.25); }
+button.find:hover strong::before { border-color: var(--dot); }
+button.find[aria-pressed="true"] strong::before { background: var(--dot); border-color: var(--dot); transform: scale(1.25); }
 button.find strong { transition: color var(--duration-base) var(--ease-out); }
 button.find[aria-pressed="true"] strong { color: var(--dot); }
 button.find:active span { color: var(--field-text); }
@@ -214,7 +220,6 @@ button.find:active span { color: var(--field-text); }
   .js-plates .hero__caption { min-height: 3.2em; }
   .finds { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .find strong { font-size: var(--text-2xl); }
-  button.find::before { top: calc(var(--space-sm) + 0.9rem); }
 }
 
 /* Layout: one column on phones; from 1024px the skills stay beside the work */
@@ -238,6 +243,7 @@ button.find:active span { color: var(--field-text); }
     top: var(--bar);
     height: calc(100vh - var(--bar));
     overflow-y: auto;
+    scroll-padding-block: var(--space-lg);
     padding-block: var(--space-xl);
     scrollbar-width: thin;
   }
@@ -292,11 +298,11 @@ button.find:active span { color: var(--field-text); }
 .skill.is-dim { color: var(--color-text-muted); }
 
 /* One dot per piece of work on the page; the ones that match light up */
-.dotmap { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--field); border-radius: var(--radius-md); }
+.dotmap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--field); border-radius: var(--radius-md); }
 .dotmap:empty { display: none; }
-.dotmap__dot { width: 11px; height: 11px; border-radius: 50%; background: var(--field-line); transition: background-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
-.dotmap__dot:nth-child(3n) { width: 9px; height: 9px; }
-.dotmap__dot--project { width: 15px; height: 15px; }
+.dotmap__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--field-line); transition: background-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
+.dotmap__dot:nth-child(3n) { width: 8px; height: 8px; }
+.dotmap__dot--project { width: 16px; height: 16px; }
 .dotmap__dot.is-lit { background: var(--dot); transform: scale(1.15); }
 
 .skills-index { margin-top: var(--space-md); }
@@ -358,8 +364,8 @@ button.find:active span { color: var(--field-text); }
 .plain-list > li { display: flex; }
 
 /* Sections */
-.section + .section { margin-top: var(--space-4xl); }
-.section__title { font-family: var(--font-display); font-stretch: 125%; font-weight: 700; font-size: var(--text-2xl); letter-spacing: -0.01em; }
+.section + .section { margin-top: var(--space-5xl); }
+.section__title { font-family: var(--font-display); font-stretch: 125%; font-weight: 700; font-size: var(--text-3xl); letter-spacing: -0.01em; }
 .section__note { margin-top: var(--space-sm); max-width: var(--prose-max); color: var(--color-text-muted); }
 .now { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-text-muted); max-width: var(--prose-max); }
 .now a { color: var(--color-text); }
@@ -393,7 +399,8 @@ button.find:active span { color: var(--field-text); }
 .recipes__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg); padding: var(--space-md) var(--space-xs) 0; }
 .recipes__count { font-weight: 500; font-variant-numeric: tabular-nums; }
 .switch { display: flex; border: 1px solid var(--field-line); border-radius: var(--radius-sm); }
-.switch button { min-height: max(var(--target-min), 2.25rem); padding-inline: var(--space-md); font: inherit; font-size: var(--text-sm); color: var(--field-muted); background: none; border: 0; border-radius: 3px; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out); }
+.switch button { min-height: max(var(--target-min), 2.25rem); padding-inline: var(--space-md); font: inherit; font-size: var(--text-sm); color: var(--field-muted); background: none; border: 0; border-radius: 3px; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out); }
+@media (max-width: 22.5rem) { .switch button { padding-inline: var(--space-sm); } }
 .switch button:hover { color: var(--field-text); }
 .switch button[aria-pressed="true"] { background: var(--dot); color: var(--field); font-weight: 500; }
 .switch button:active { background: var(--field-raised); color: var(--field-text); }
@@ -402,17 +409,17 @@ button.find:active span { color: var(--field-text); }
 .thali { width: min(100%, 22rem); }
 /* The answer prints out of a slot, as a receipt would */
 .printer { width: 100%; max-width: 24rem; padding: 0 var(--space-sm); overflow: clip; border-top: 6px solid var(--field-line); }
-.slip { padding: var(--space-lg) var(--space-lg) var(--space-xl); background: var(--slip); color: var(--slip-text); font-size: var(--text-sm); --slip: #FDFEFB; --slip-text: #14211B; --slip-muted: #4B5A52;
+.slip { padding: var(--space-lg) var(--space-lg) var(--space-xl); background: var(--paper); color: var(--paper-text); font-size: var(--text-sm);
   -webkit-mask: radial-gradient(circle at 50% 100%, #0000 5px, #000 5.5px) 0 0 / 16px 100% repeat-x; mask: radial-gradient(circle at 50% 100%, #0000 5px, #000 5.5px) 0 0 / 16px 100% repeat-x; }
 .slip__ask { font-weight: 500; font-size: var(--text-md); line-height: 1.4; }
 .slip__table { width: 100%; margin-top: var(--space-md); border-collapse: collapse; font-family: var(--font-mono); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .slip__table th { font-weight: 400; text-align: left; }
-.slip__table thead th { color: var(--slip-muted); }
-.slip__table :is(th, td) { padding: 0.4rem 0; }
+.slip__table thead th { color: var(--paper-muted); }
+.slip__table :is(th, td) { padding: var(--space-sm) 0; }
 .slip__table :is(th, td) + :is(th, td) { text-align: right; padding-left: var(--space-sm); }
-.slip__table tfoot :is(th, td) { border-top: 1px dashed #76847B; font-weight: 500; }
-.slip .marked { box-shadow: inset 0 -0.6em 0 #FDE68A; color: inherit; }
-.slip__source { margin-top: var(--space-md); font-size: var(--text-xs); color: var(--slip-muted); }
+.slip__table tfoot :is(th, td) { border-top: 1px dashed var(--paper-line); font-weight: 500; }
+.slip .marked { box-shadow: inset 0 -0.6em 0 var(--paper-marker); color: inherit; }
+.slip__source { margin-top: var(--space-md); font-size: var(--text-xs); color: var(--paper-muted); }
 @media (min-width: 48rem) {
   .visual--thali { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: var(--space-xl); align-items: center; }
 }
@@ -449,11 +456,11 @@ button.find:active span { color: var(--field-text); }
   .role__title button[aria-pressed="true"] .role__org { box-shadow: inset 0 -0.45em 0 var(--color-marker); }
 }
 
-.role .entry { --rail: 0.4375rem; --at: calc((var(--target-min) - 0.9375rem) / 2); position: relative; margin-top: var(--space-xl); padding-left: var(--space-xl); }
+.role .entry { --rail: 0.5rem; --at: calc((var(--target-min) - 1rem) / 2); position: relative; margin-top: var(--space-xl); padding-left: var(--space-xl); }
 .role .entry::before,
 .role .entry::after { content: ""; position: absolute; }
-.role .entry::before { left: 0; top: var(--at); width: 0.9375rem; height: 0.9375rem; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-border-strong); z-index: 1; transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
-.role .entry::after { left: var(--rail); top: calc(var(--at) + 1.15rem); bottom: calc(-1 * var(--space-xl) - var(--at) + 0.2rem); width: 1px; background: var(--color-border-strong); opacity: 0.6; }
+.role .entry::before { left: 0; top: var(--at); width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-border-strong); z-index: 1; transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
+.role .entry::after { left: var(--rail); top: calc(var(--at) + 1.25rem); bottom: calc(-1 * var(--space-xl) - var(--at) + var(--space-xs)); width: 1px; background: var(--color-border-strong); opacity: 0.6; }
 .role .entry:last-child::after { display: none; }
 .role .entry:hover::before { border-color: var(--color-text); }
 .role .entry.is-match::before { background: var(--dot); border-color: var(--dot); transform: scale(1.2); }
@@ -476,19 +483,19 @@ button.find:active span { color: var(--field-text); }
 /* How it works: the system drawn as its stages. The dots light in order when you reach them. */
 .how { margin-top: var(--space-md); font-size: var(--text-sm); }
 .stages { display: grid; gap: var(--space-sm); }
-.stages > li { --i: 0; position: relative; padding-left: 1.375rem; }
+.stages > li { --i: 0; position: relative; padding-left: 1.25rem; }
 .stages > li:nth-child(2) { --i: 1; }
 .stages > li:nth-child(3) { --i: 2; }
 .stages > li:nth-child(4) { --i: 3; }
 .stages > li:nth-child(5) { --i: 4; }
-.stages > li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--stage); --stage: var(--color-text-muted); }
-.stages > li:not(:last-child)::after { content: ""; position: absolute; left: 0.28rem; top: 1.35em; bottom: -0.85rem; width: 1px; background: var(--color-border-strong); }
+.stages > li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--stage); --stage: var(--color-text-muted); }
+.stages > li:not(:last-child)::after { content: ""; position: absolute; left: 0.25rem; top: 1.45em; bottom: -0.75rem; width: 1px; background: var(--color-border-strong); }
 .stages__note { margin-top: var(--space-sm); color: var(--color-text-muted); }
 @container role (width >= 34rem) {
-  .stages { grid-auto-flow: column; grid-auto-columns: max-content; gap: 0; }
-  .stages > li { padding: 1.125rem var(--space-xl) 0 0; }
+  .stages { grid-auto-flow: column; grid-auto-columns: minmax(min-content, max-content); gap: 0; }
+  .stages > li { padding: var(--space-md) var(--space-xl) 0 0; }
   .stages > li::before { top: 0; }
-  .stages > li:not(:last-child)::after { left: 1rem; right: 0.375rem; top: 0.28rem; bottom: auto; width: auto; height: 1px; }
+  .stages > li:not(:last-child)::after { left: 1rem; right: 0.5rem; top: 0.25rem; bottom: auto; width: auto; height: 1px; }
 }
 
 .entry__skills { margin-top: var(--space-sm); }
@@ -506,7 +513,7 @@ button.find:active span { color: var(--field-text); }
 .credentials h3:not(:first-child) { margin-top: var(--space-lg); }
 .credentials a { color: var(--color-text); }
 .plain-list { display: grid; }
-.plain-list > li { line-height: 1.45; padding-block: 0.25rem; }
+.plain-list > li { line-height: 1.45; padding-block: var(--space-xs); }
 .plain-list a { text-wrap: balance; }
 @media (min-width: 48rem) {
   .credentials { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); column-gap: var(--space-2xl); align-items: baseline; }
@@ -518,9 +525,11 @@ button.find:active span { color: var(--field-text); }
 /* Footer: back on the green field, with a plate that says hello */
 .foot { position: relative; background: var(--field); color: var(--field-text); }
 .foot::before { bottom: calc(100% - 1px); transform: scaleY(-1); }
-.foot__inner { display: grid; justify-items: start; gap: var(--space-xl) var(--space-3xl); max-width: var(--content-max); margin-inline: auto; padding: var(--space-xl) var(--space-lg) var(--space-3xl); }
+.foot__inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-xl) var(--space-3xl); max-width: var(--content-max); margin-inline: auto; padding: var(--space-xl) var(--space-lg) var(--space-3xl); }
 .foot__plate { width: 11rem; }
-.foot__title { font-family: var(--font-display); font-stretch: 125%; font-weight: 700; font-size: var(--text-2xl); }
+.foot__title { font-family: var(--font-display); font-stretch: 125%; font-weight: 700; font-size: var(--text-3xl); }
+@media (max-width: 40rem) { .foot__title { font-size: calc(var(--text-2xl) * 0.8); } }
+@media (max-width: 22.5rem) { .foot .foot__mail { font-size: var(--text-lg); } }
 .foot__line { margin-top: var(--space-sm); color: var(--field-muted); }
 .foot__mail { font-size: var(--text-xl); font-weight: 500; }
 .foot a { color: var(--field-text); text-decoration-color: var(--field-line); }
@@ -537,7 +546,6 @@ button.find:active span { color: var(--field-text); }
 .entry__links a,
 .foot__mail a,
 .plain-list a { display: inline-block; }
-.skip-link,
 .link-button,
 .topbar__name,
 .hero__links a,
@@ -550,7 +558,7 @@ button.find:active span { color: var(--field-text); }
 .role__title button,
 .entry__title button,
 .skills-index summary {
-  padding-block: 0.4rem; /* browsers without the lh unit */
+  padding-block: var(--space-sm); /* browsers without the lh unit */
   padding-block: max(0px, calc((var(--target-min) - 1lh) / 2));
 }
 @media (pointer: coarse) {

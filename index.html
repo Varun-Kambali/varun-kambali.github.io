@@ -28,7 +28,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@125,600;125,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@125,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/theme.js" defer></script>
@@ -56,7 +56,7 @@
       <div class="hero__words">
         <h1 class="name"><span>Varun</span> <span>Kambali</span></h1>
         <p class="role-line">AI Engineer in Bengaluru</p>
-        <p class="hero__line">I like getting to the root of things: the bottleneck that is actually causing it, and the pattern that isn't obvious at first glance.</p>
+        <p class="hero__line">I like getting to the root of things: the bottleneck that is actually causing it, and the pattern that isn’t obvious at first glance.</p>
         <ul class="hero__links">
           <li><a href="https://github.com/Varun-Kambali">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/varunkambali">LinkedIn</a></li>
@@ -95,7 +95,7 @@
     <aside class="sidebar" aria-label="Skills">
       <div class="map__skills" id="skills">
         <h2 class="sidebar__heading">Skills</h2>
-        <p class="sidebar__hint">Pick an area or a skill to see where I've used it.</p>
+        <p class="sidebar__hint">Pick an area or a skill to see where I’ve used it.</p>
 
         <div class="lenses">
           <p class="lenses__label" id="lens-label">Areas</p>
@@ -226,7 +226,7 @@
         <h2 class="section__title" id="projects-title">Projects</h2>
         <p class="section__note">I build these in my own time, in the open, and each one ships with its own evals.</p>
           <!-- sync:now:start -->
-          <p class="now" data-now data-repo="household-docs-vault">Right now I'm building <a href="#P3">Household docs vault</a>. <span class="now__commit" data-now-commit></span></p>
+          <p class="now" data-now data-repo="household-docs-vault">Right now I’m building <a href="#P3">Household docs vault</a>. <span class="now__commit" data-now-commit></span></p>
           <!-- sync:now:end -->
 
         <div class="projects" data-role-group>
@@ -237,7 +237,7 @@
                 <img src="assets/plates/recipes.svg" width="960" height="400" alt="553 dots, one for each recipe. 479 are lit: the recipes that pass every check." loading="lazy">
               </div>
               <div class="recipes__bar">
-                <p class="recipes__count" data-recipes-text>479 of 553 recipes pass every check.</p>
+                <p class="recipes__count" data-recipes-text>479 of 553 pass every check</p>
                 <div class="switch" role="group" aria-label="Who writes the week" data-recipes-switch hidden>
                   <button type="button" data-count="46" aria-pressed="false">One model call</button>
                   <button type="button" data-count="479" aria-pressed="true">The agents</button>
@@ -251,7 +251,7 @@
             </div>
             <div class="project__body">
             <p class="entry__result">479 of 553 recipes pass every check, against 46 of 553 when a single model call writes the whole week. Evals gate CI, and the Langfuse traces mask every string except ids.</p>
-            <p>I follow a meal plan I wrote myself. Writing the rules was quick; finding recipes that hit each meal's numbers, fit my kitchen and don't repeat was the slow part. Here you enter your plan's rules once, LangGraph agents write a week of recipes, my nutrition MCP server supplies every number, and plain Python checks each recipe and day, sending failures back for repair. Then it tracks what you actually eat against the plan.</p>
+            <p>I follow a meal plan I wrote myself. Writing the rules was quick; finding recipes that hit each meal’s numbers, fit my kitchen and don’t repeat was the slow part. Here you enter your plan’s rules once, LangGraph agents write a week of recipes, my nutrition MCP server supplies every number, and plain Python checks each recipe and day, sending failures back for repair. Then it tracks what you actually eat against the plan.</p>
             <div class="entry__skills">
               <ul class="tags" aria-label="Skills it shows">
                 <li data-tag="agents">Agent pipelines</li>
@@ -285,7 +285,7 @@
             </div>
             <div class="project__body">
             <p class="entry__result">On 187 synthetic test papers, 99.4% of the fields came out exactly right and none was filed wrong without a flag.</p>
-            <p>Bills, warranties and insurance policies end up scattered, renewals get missed, and people won't upload these papers to a cloud LLM. So I'm building Arca, which runs on my Mac. Local open-weight models read each paper from one inbox and file it under the right person, it reminds me before a renewal, and a question like &quot;when does the vehicle policy expire?&quot; gets the date, with the page and line it came from. It works from my phone too.</p>
+            <p>Bills, warranties and insurance policies end up scattered, renewals get missed, and people won’t upload these papers to a cloud LLM. So I’m building Arca, which runs on my Mac. Local open-weight models read each paper from one inbox and file it under the right person, it reminds me before a renewal, and a question like “when does the vehicle policy expire?” gets the date, with the page and line it came from. It works from my phone too.</p>
             <div class="entry__skills">
               <ul class="tags" aria-label="Skills it shows">
                 <li data-tag="openweight">Open-weight models</li>
@@ -316,8 +316,8 @@
                     <tr><th scope="col">Portion</th><th scope="col">kcal</th><th scope="col">Protein</th></tr>
                   </thead>
                   <tbody>
-                    <tr><th scope="row">2 rotis, 80 g</th><td>178.5</td><td>6.9 g</td></tr>
-                    <tr><th scope="row">1 katori rajma, 150 g</th><td>158.0</td><td>7.3 g</td></tr>
+                    <tr><th scope="row">2 rotis, 80&nbsp;g</th><td>178.5</td><td>6.9 g</td></tr>
+                    <tr><th scope="row">1 katori rajma, 150&nbsp;g</th><td>158.0</td><td>7.3 g</td></tr>
                   </tbody>
                   <tfoot>
                     <tr><th scope="row">Total</th><td>336.5</td><td><span class="marked">14.3 g</span></td></tr>
@@ -333,7 +333,7 @@
             <p class="entry__links"><a href="https://github.com/Varun-Kambali/nutrition-mcp">Code</a> <a href="https://github.com/Varun-Kambali/nutrition-mcp/blob/main/docs/case-study.md">Why I built it</a> <a href="https://github.com/Varun-Kambali/nutrition-mcp/blob/main/evals/results/summary.md">Eval results</a></p>
             </div>
             <div class="project__body">
-            <p class="entry__result">From memory, Gemini was off by 16.0% on calories. With the server's tools it used the computed totals on 26 of 26 questions. A CI gate checks 18 dishes against independent CoFID and USDA records, at 18.7% average calorie error.</p>
+            <p class="entry__result">From memory, Gemini was off by 16.0% on calories. With the server’s tools it used the computed totals on 26 of 26 questions. A CI gate checks 18 dishes against independent CoFID and USDA records, at 18.7% average calorie error.</p>
             <p>When I asked AI assistants how much protein is in 2 rotis and a katori of rajma, I got a confident number with no source and no portion. So I built an open-source MCP server that any agent can call for sourced nutrition on 41 Indian dishes and 66 ingredients, in grams or household measures. Dish values are computed in code from USDA and CoFID ingredient data and recipes I wrote, so the model never does the arithmetic.</p>
             <div class="entry__skills">
               <ul class="tags" aria-label="Skills it shows">
@@ -487,7 +487,7 @@
                   <li>New capture</li>
                   <li>Pub/Sub</li>
                   <li>Cloud Functions</li>
-                  <li>Gemini: OCR, diarized transcription, metadata</li>
+                  <li>Gemini extraction</li>
                   <li>BigQuery</li>
                 </ol>
               </div>
@@ -511,9 +511,9 @@
               <div class="how" data-seen>
                 <ol class="stages" aria-label="How it works">
                   <li>Same prompts</li>
-                  <li>5+ models in parallel (LiteLLM)</li>
-                  <li>Gemini Flash judge on 4 criteria, plus latency and token cost</li>
-                  <li>Side-by-side comparison (Streamlit)</li>
+                  <li>5+ models in parallel</li>
+                  <li>Gemini Flash judge</li>
+                  <li>Side-by-side comparison</li>
                 </ol>
               </div>
               <div class="entry__skills">
@@ -606,10 +606,10 @@
       <section class="section" id="about" aria-labelledby="about-title">
         <h2 class="section__title" id="about-title">About</h2>
         <div class="prose">
-          <p class="prose__lead">I like getting to the root of things. Give me a system that is misbehaving and I'll go looking for the bottleneck that is actually causing it, and for the pattern that isn't obvious at first glance but matters to the people who use it.</p>
+          <p class="prose__lead">I like getting to the root of things. Give me a system that is misbehaving and I’ll go looking for the bottleneck that is actually causing it, and for the pattern that isn’t obvious at first glance but matters to the people who use it.</p>
           <p>I believe in a clear plan, and I also like to explore beyond it: dig a little deeper, sketch the problem out, and land on a solution that fits the problem rather than a generic one. I enjoy leading, and I enjoy a good technical conversation about architecture.</p>
-          <p>When something has my attention I get fully involved, and done isn't where I stop; the best result I can get is. I love a challenge, within reason, and I make time to enjoy life too.</p>
-          <p>I'm a Senior AI Engineer at Searce (formerly Cloudside Technologies) in Bengaluru. For 3+ years I've built LLM systems that run in production on Google Cloud: retrieval-augmented generation, agents and search for enterprise clients in SaaS, legal and travel.</p>
+          <p>When something has my attention I get fully involved, and done isn’t where I stop; the best result I can get is. I love a challenge, within reason, and I make time to enjoy life too.</p>
+          <p>I’m a Senior AI Engineer at Searce (formerly Cloudside Technologies) in Bengaluru. For 3+ years I’ve built LLM systems that run in production on Google Cloud: retrieval-augmented generation, agents and search for enterprise clients in SaaS, legal and travel.</p>
         </div>
       </section>
 

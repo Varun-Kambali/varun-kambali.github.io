@@ -6,98 +6,108 @@
 ---
 
 **Project:** Varun Kambali portfolio site
-**Version:** v3, "annotated resume" (2026-10-18). It replaces v2 (warm paper, terracotta, display serif), which read as machine-made: cream with a rust accent and a big serif headline has become a stock look of generated sites.
+**Version:** v4, "dot plates" (2026-12-22). It keeps v3's structure, evidence map and highlighter, and replaces the near-white annotated resume look. Reasons: `docs/design-rationale.md`.
 
 ---
 
-## Direction: a resume someone has annotated
+## Direction: a pattern that surfaces from a field of dots
 
-The page reads like a printed resume that someone went over with a highlighter. A person's voice opens it, the work follows as dated lists, and the one memorable thing is the evidence map: pick a skill or a lens and the lines that prove it get marked.
+Numbers and names are hidden in fields of dots, like a colour-vision plate, and surface when you arrive or press. The idea comes from Varun's own line about "the pattern that isn't obvious at first glance". Rules that keep it honest:
 
-What the portfolios people admire have in common, and what this follows:
-- **A voice, not a tagline.** First person, specific, a little personal. The About text is Varun's own words.
-- **Restraint.** Text, lists, rules and whitespace. No cards, pills, badges or boxes inside boxes. A background appears only on hover.
-- **One typeface.** Hierarchy comes from size, weight and colour, not from mixing display fonts.
-- **A palette chosen for the person,** not the trend: ink on off-white, with a highlighter yellow as the single accent.
-- **One signature detail made with care,** instead of decoration everywhere.
+- **A dot on a project picture stands for one real thing** (a recipe, a dish, an ingredient). No decorative data.
+- **Every number in a plate is also text** beside it.
+- **One shape, one accent.** Circles do the drawing; yellow means "look here".
+- **The words come first.** A picture never replaces a sentence.
 
 ## Color
 
 | Role | Token | Light | Dark | Use |
 |---|---|---|---|---|
-| Page | `--color-bg` | `#FBFBFA` | `#111113` | Background: a neutral off-white, not cream |
-| Surface | `--color-surface` | `#FDFDFC` | `#18181B` | The fixed status bar on phones. Tinted the page's warm way, not pure white |
-| Surface 2 | `--color-surface-2` | `#F2F2F0` | `#202024` | Hover and selected entry background |
-| Text | `--color-text` | `#18181B` | `#F4F4F5` | Body, titles |
-| Muted text | `--color-text-muted` | `#52525B` | `#A1A1AA` | Descriptions, dates, meta (7.5:1 / 7.4:1) |
-| Border | `--color-border` | `#E4E4E7` | `#2E2E33` | Rules |
-| Strong border | `--color-border-strong` | `#8B8B94` | `#75757F` | Button edges, link underlines (≥3:1) |
-| Accent | `--color-accent` | `#18181B` | `#F4F4F5` | Focus rings: ink, not a colour |
-| Marker | `--color-marker` | `#FDE68A` | `#5B4A10` | The highlighter. The only accent colour |
-| Marker text | `--color-marker-text` | `#18181B` | `#FEF3C7` | Text on a full marker (14.2:1 / 7.8:1) |
-| Status | `--status-progress` / `-ok` / `-plan` | `#9A3412` / `#166534` / `#52525B` | `#FDBA74` / `#86EFAC` / `#A1A1AA` | Project status words |
+| Field | `--field` | `#12291F` | same | Hero, footer, top bar, plates |
+| Field line | `--field-line` | `#45866D` | same | Rules, resting dots and control edges on the field (3.6:1) |
+| Field text | `--field-text` / `--field-muted` | `#F2F5EC` / `#B4C4B9` | same | Text on the field (14.0:1 / 8.5:1) |
+| Dot | `--dot` | `#FBD24E` | same | The accent: a figure, a pressed choice, the current section |
+| Paper | `--paper` and friends | `#FDFEFB` | same | The printed slip |
+| Page | `--color-bg` | `#F7F8F3` | `#0A120E` | Background |
+| Surface | `--color-surface` / `-2` | `#FDFEFB` / `#ECEFE6` | `#121C17` / `#17241D` | Phone status bar; picture ground, hover |
+| Text | `--color-text` | `#14211B` | `#EDF1E8` | Body, titles (15.6:1 / 16.6:1) |
+| Muted text | `--color-text-muted` | `#4B5A52` | `#A6B5AB` | Descriptions, dates (6.8:1 / 8.9:1) |
+| Strong border | `--color-border-strong` | `#76847B` | `#6D7F75` | Edges, underlines (3.7:1 / 4.5:1) |
+| Marker | `--color-marker` / `-text` | `#FDE68A` / `#14211B` | `#5C4B0E` / `#FEF3C7` | The highlighter (13.3:1 / 7.6:1) |
+| Status | `--status-progress` / `-ok` / `-plan` | `#8A4B08` / `#17603F` / `#4B5A52` | `#F6B93B` / `#8FD3AE` / `#A6B5AB` | Status words |
 
-All pairs pass WCAG 2.2 AA, checked on 2026-10-18. Rule: muted text never sits on the marker (it fails in dark mode); anything marked switches to `--color-text` or `--color-marker-text`.
+Plate palettes live in `scripts/plates.mjs`: greens for the ground, yellows for the figure, food colours only in the thali.
 
 ## Typography
 
-- **IBM Plex Sans** 400, 500, 600 (and 400 italic) for everything readable. **IBM Plex Mono** only for dates and resume IDs (E1, K2, P1). Numbers inside sentences stay in the sans, weight 500.
-- Sizes: name 32px/600, section heads 22px/600, role and project titles 18px/600, entry titles 16px/600, role line 18px/500, body 16px/1.65, meta and lists 14px, tags and dates 12px. Headings wrap with `text-wrap: balance`. No display font, no italic serif headline, no all-caps labels above headings.
+- **Anek Latin** 700 at 125% width: the name, section heads, big figures. Nothing else.
+- **IBM Plex Sans** 400, 500, 600 for everything readable. **IBM Plex Mono** 400, 500 for dates, status words and the slip.
+- Sizes: `--text-name` 48 to 92px, `--text-3xl` 32 to 52px (section heads), `--text-2xl` 36px (figures), `--text-xl` 26px (project and role titles), `--text-lg` 21px (entry titles, results), `--text-md` 17px (body), `--text-sm` 15px, `--text-xs` 13px.
+- Headings balance their lines. No italics, no all-caps labels above headings.
 
 ## Layout
 
-- **Phones (below 1024px):** one column: name, role, one-line description, the evidence controls (lenses, status, a folded "All skills"), links, then About, Experience, Building in public, Credentials. The section nav is hidden (the sections follow directly).
-- **Desktop (1024px and up):** a sticky sidebar (about 21rem) and a scrolling resume column, 64px apart. The sidebar holds identity, the section nav, the evidence controls and the links; it scrolls on its own if it runs long.
-- **Experience** is a dated list: a mono date column (8.5rem) beside each role; the role's lines are entries under it.
+- Container 80rem. Spacing steps 4, 8, 16, 24, 32, 48, 64, 96 and 128px. Sections sit 128px apart, projects 96px.
+- **Hero:** name and words left, plate right, four numbers below. On a phone: words, plate, numbers in two columns.
+- **From 1024px** a sticky skills panel (18.5rem) sits beside the work. Below that, one column with "All skills" folded.
+- **Order:** projects, experience, about, credentials, contact.
+- The field meets the page through `assets/plates/edge.svg`, never in a straight cut.
 
 ## Components
 
-### Highlighter
-- **Full mark** (pressed skill, pressed lens, a skill tag that matches): `--color-marker` background, `--color-marker-text`.
-- **Half mark** (matching entry titles, related skills, the current nav item, a pressed role): `box-shadow: inset 0 -0.45em 0 var(--color-marker)`, like a pen stroke across the lower part of the text. It's an inset shadow rather than a gradient so contrast checkers can still read the background.
-- **Dim** (not matching): titles turn muted; descriptions are already muted, and they brighten when an entry matches.
+### Plate
+A canvas drawn from `assets/plates/*.json` over an SVG image of the same dots, which stays if scripts fail. Generated by `scripts/plates.mjs`; never edited by hand.
 
-### Text buttons (lenses, skills, tags, entry and role titles)
-Plain text with a dotted underline, solid on hover. No borders, no pills. Every control is at least 44px tall (`--target-min`) on every screen: the button is the target and its words sit in an inner `.label`, which carries the underline and the highlighter marks so they stay on the text. The bordered Copy link and Clear keep a 32px box with an invisible 44px layer. Pressed (`:active`): a `--color-border` fill under the label, one step past the hover grey. Disabled: muted, faint edge, no hover or press response.
-
-Long labels break on purpose: a role title's company drops to its own line below a 31rem column, and a skill's bracketed qualifier drops under its name below a 20rem panel (container queries).
-
-### Entry
-A resume line or a project: ID (mono, muted) and title (600), the description (muted), an optional "How it works" disclosure, and its skills as a run of small text buttons. Hover and selection add a `--color-surface-2` background with an 8px radius; nothing else.
-
-### Stage list ("How it works")
-An inline ordered list: "Question → Generate SQL → Validate → Execute", with the arrows drawn in CSS and hidden from screen readers. Stage names come only from the resume.
+### Find
+A number and its caption as one button. A hollow dot is off, a yellow one is on (`aria-pressed`).
 
 ### Project entry
-Like an entry, plus a status word in mono and the colour of its state ("In progress", "Next", "Planned", "Shipped v1.0.0"), and a small definition list (Repo, Demo, Headline eval, Last push). Written by the daily sync.
+Picture, then title, status word and links on the left, and the result (one bold sentence) and story on the right. Status words: "Shipped", "In progress", "Next", "Planned". **Never a version number.** Written by the daily sync; pictures come from `data/visuals/<id>.html`.
 
-### Status line
-"LangGraph: 2 resume lines and 1 project." with Copy link and Clear. It sits under the lenses on desktop; on phones it's fixed to the bottom of the screen while something is highlighted.
+### Experience entry
+A rail dot, title, sentence, optional stages, skills, and the figure in its own column (under the title on narrow screens). A matching entry fills its dot yellow.
 
-### Connectors
-Thin (1px) muted ink curves in the gutter between the sidebar and the resume, from the picked skill to its lines. Wide screens only, single skills or lines only.
+### Stages
+The parts of a system as dots on a line, labels of four words or fewer. They light in order once. Names come only from the resume.
+
+### Highlighter
+- **Full mark** (pressed skill, area or tag): marker background and marker text.
+- **Half mark** (matching titles, related skills, a pressed role): `box-shadow: inset 0 -0.45em 0 var(--color-marker)`, so contrast checkers can still read the background.
+- Muted text never sits on a mark.
+
+### Text buttons
+Plain words with a dotted underline, solid on hover. The hit area is `--target-min`: 44px under a finger, 32px under a mouse. The ink stays on the inner `.label`.
+
+### Status line and connectors
+"LangGraph: 2 resume lines and 1 project." with Copy link and Clear, fixed to the bottom of a phone screen while something is highlighted. From 1024px, thin curves join a skill to its work.
 
 ## Motion
 
-Only what explains an action: background and colour changes at 150ms, connectors drawing in at 220ms. No pulsing, blinking, scroll reveals or hover zooms. `prefers-reduced-motion` turns every duration to 0.
+- Feedback 150ms, changes 220ms, a plate change about 1.1s from left to right.
+- Moments play once, when reached: the name, the recipe field, the slip, the stages, the footer plate.
+- The hero plate may keep moving because "Pause motion" stops it. Nothing else loops on the site.
+- Images in the profile README play four times, then rest.
+- `prefers-reduced-motion`, no JavaScript and print all get the final state.
 
 ## Accessibility
 
-Landmarks, a skip link, full keyboard use (Tab, Enter or Space, Escape clears), `aria-pressed` on every toggle, an `aria-live` status, visible ink focus rings around the whole control, 44px targets, `overflow-x: clip` on `html` and `body`, and the page fully readable without JavaScript. Reasons for each choice: `docs/design-rationale.md`. Checked with axe on 8 states: no violations, nothing left for review.
+Landmarks, a skip link, full keyboard use (Tab, Enter or Space, Escape clears), `aria-pressed` on toggles, an `aria-live` status, a 2px focus ring (ink on the page, yellow on the field), `overflow-x: clip` on `html` and `body`, and the page readable without JavaScript.
 
-## Avoid (these read as machine-made)
+## Avoid
 
-- Cream or beige backgrounds with a terracotta, rust or acid-green accent; purple-to-blue gradients; gradient text; glow halos.
-- Display serifs, italic serif headlines, oversized hero headlines, all-caps eyebrow labels above headings, tracked-out body text.
-- Cards in identical grids, cards inside cards, pills everywhere, thick coloured stripes on card edges, hairline border plus soft shadow.
-- Pulsing status dots, blinking cursors, bouncy easing, content hidden until an entrance animation runs.
-- Emoji anywhere, marketing phrases ("supercharge", "world-class"), forced contrasts ("Not X. Y."), em-dash-heavy copy.
+- Cream backgrounds with terracotta, rust or acid green; purple-to-blue gradients; gradient text; glows.
+- Serif or italic display headlines, all-caps labels above headings.
+- Card grids, cards inside cards, pills, coloured stripes on card edges.
+- Splash screens, sound, custom cursors, tilted text, hovers that move the layout.
+- A second accent colour, or dots that stand for nothing on a project picture.
+- Version numbers in text. Emoji. Marketing phrases. Em dashes in copy.
 - Any credit line for the tools used to build the site.
 
 ## Pre-delivery checklist
 
 - [ ] Colours and sizes from `tokens.css`; nothing on the avoid list
-- [ ] Text contrast ≥4.5:1 and control edges ≥3:1 in both themes; muted text never on the marker
+- [ ] Text contrast at least 4.5:1 and control edges 3:1 in both themes
 - [ ] Keyboard path works; focus visible; Escape clears
-- [ ] Readable with JavaScript off; no horizontal scroll at 375, 768, 1024 and 1440px
+- [ ] Readable with JavaScript off; no sideways scroll from 320 to 1920px
+- [ ] Reduced motion shows every picture in its final state
 - [ ] Every number matches the resume or a committed eval results file
