@@ -125,6 +125,8 @@
             <ul class="skills">
               <li data-skill="python">Python</li>
               <li data-skill="sql">SQL</li>
+              <li data-skill="typescript" data-listed="K1">TypeScript</li>
+              <li data-skill="react" data-listed="K1">React</li>
               <li data-skill="fastapi">FastAPI</li>
               <li data-skill="rest">REST APIs</li>
               <li data-skill="sse">SSE streaming</li>
@@ -458,7 +460,7 @@
             <article class="entry" id="E5" data-evidence data-kind="line">
               <h4 class="entry__title">Hybrid search over 10M+ assets</h4>
               <p class="entry__figure"><strong>10M+</strong> <span>assets searchable</span></p>
-              <p>Led <span class="num">3</span> engineers building search for a screen-capture SaaS; migrated to PostgreSQL/PGVector with keyword-weighted hybrid ranking (HNSW + weighted RRF).</p>
+              <p>Led <span class="num">3</span> engineers building search for a screen-capture SaaS; migrated it from Vertex AI Vector Search to PGVector hybrid ranking (HNSW, weighted RRF), making keywords and phrases easier to find.</p>
               <div class="how" data-seen>
                 <ol class="stages" aria-label="How it works">
                   <li>Query</li>
@@ -472,6 +474,7 @@
                   <li data-tag="hybrid">Hybrid search (HNSW, RRF)</li>
                   <li data-tag="vector-search">Vector search</li>
                   <li data-tag="pgvector">PGVector</li>
+                  <li data-tag="vvs">Vertex AI Vector Search</li>
                   <li data-tag="postgres">PostgreSQL</li>
                   <li data-tag="leadership">Technical leadership</li>
                 </ul>
@@ -548,7 +551,7 @@
             <article class="entry" id="E9" data-evidence data-kind="line">
               <h4 class="entry__title">Anomaly detection (classical ML)</h4>
               <p class="entry__figure"><strong>300M+</strong> <span>NetFlow records</span></p>
-              <p>Built NetFlow anomaly detection on Vertex AI Pipelines over <span class="num">300M+</span> records using distributed Isolation Forests with Random Forest surrogates for per-alert explainability, reducing false-positive alerts.</p>
+              <p>Built NetFlow detection on Vertex AI Pipelines over <span class="num">300M+</span> records, using distributed Isolation Forests, with Random Forest surrogates explaining each alert; client testing confirmed fewer false positives.</p>
               <div class="entry__skills">
                 <ul class="tags" aria-label="Skills used">
                   <li data-tag="classical-ml">Classical ML</li>
