@@ -1,8 +1,8 @@
-/* The first screen: the name is the picture. Two solid lines run edge to edge and stand on a
-   floor; behind them a bed of dots is lit by one lamp, and the letters cast shadows in it.
-   The four results are the ground the name stands on. Behaviour: assets/js/hero.js. */
+/* The first screen: one lamp over a bed of dots. The name stands in it as a solid block of two
+   lines, set to one width, and casts shadows; the cream block beside it is solid too.
+   The four results are the ground below. Behaviour: assets/js/hero.js. */
 
-.hero { --side: var(--space-xl); --band: clamp(5rem, 13svh, 9rem); --between: var(--space-2xl); }
+.hero { --side: max(var(--space-lg), calc((100vw - var(--content-max)) / 2 + var(--space-xl))); }
 .hero__inner {
   position: relative;
   display: grid;
@@ -14,49 +14,50 @@
   margin: 0;
   padding: 0;
   min-height: calc(100svh - var(--bar));
-  /* capital height of each line: as tall as the screen allows, within what the letters can take */
-  --natural: calc((min(100vw, 120rem) - 2 * var(--side)) * 0.124);
-  --cap: clamp(calc(var(--natural) * 0.8), calc((100svh - 30rem) / 2), calc(var(--natural) * 1.3));
+  /* On the results' four columns: the name takes two, the light falls through the third, and the
+     cream block stands on the fourth. Height follows width, so the letters keep their proportions. */
+  --w: min(calc((100vw - 2 * var(--side)) * 0.5), 78svh);
+  --between: calc(var(--w) * 0.03);
+  --block: calc(var(--w) * 0.2854 + var(--between));
+  --below: clamp(2.5rem, 9svh, 6rem);
 }
 
-/* the stage ends exactly on the last line's baseline: that edge is the floor */
 .hero__stage {
   position: relative;
   grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: var(--band) max(var(--side), calc((100% - 116rem) / 2)) 0;
+  min-height: calc(var(--block) + var(--below) + 7rem);
+  padding: 0 var(--side) var(--below);
   touch-action: pan-y;
 }
 .hero__field { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* without scripts the letters stand on a still bed of dots */
 html:not(.js) .hero__stage { background: url("../plates/field.svg") center / 22rem auto; }
 
-.hero .name { position: relative; margin: 0; font-size: 1rem; line-height: 0; pointer-events: none; }
-.hero .name .name__line { display: block; width: 100%; height: var(--cap); overflow: visible; animation: none; }
-.hero .name .name__line--first { width: 77.1%; margin-bottom: var(--between); }
+.hero .name { position: relative; margin: 0; width: var(--w); font-size: 1rem; line-height: 0; pointer-events: none; }
+.hero .name .name__line { display: block; width: 100%; height: auto; overflow: visible; animation: none; }
+.hero .name .name__line--first { margin-bottom: var(--between); }
 .name__line text { font-family: var(--font-display); font-weight: 800; font-stretch: 125%; font-size: 100px; fill: var(--field-text); }
 
-/* A solid block fills the first line out to the width of the second, so the two lines and the
-   block make one rectangle. It blocks the lamp like a letter does. */
+/* The cream block stands beside the name, as tall as its two lines. It blocks the lamp too. */
 .hero__id {
-  position: relative; /* over the field, in the same cell, level with the first line */
+  position: relative; /* over the field, in the same cell */
   grid-area: 1 / 1;
   align-self: end;
   justify-self: end;
-  margin: 0 max(var(--side), calc((100% - 116rem) / 2)) calc(var(--cap) + var(--between)) 0;
-  width: calc((100% - 2 * var(--side)) * 0.21);
-  height: var(--cap);
+  margin: 0 var(--side) var(--below) 0;
+  width: calc((100vw - 2 * var(--side)) * 0.25);
+  height: var(--block);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--space-md) var(--space-md) var(--space-xs);
-  overflow: hidden;
+  padding: var(--space-md) var(--space-lg) var(--space-sm);
   background: var(--field-text);
   color: var(--field);
 }
-.hero__role { font-family: var(--font-display); font-stretch: 100%; font-weight: 800; font-size: clamp(1.25rem, min(2.8vw, var(--cap) * 0.22), 3rem); line-height: 1.05; text-wrap: balance; }
+.hero__role { font-family: var(--font-display); font-stretch: 100%; font-weight: 800; font-size: clamp(1.25rem, 2.5vw, 2.25rem); line-height: 1.05; text-wrap: balance; }
 .hero .hero__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-sm); margin: 0; font-size: clamp(var(--text-xs), 1.2vw, var(--text-md)); }
 .hero .hero__id a { color: var(--field); text-decoration-color: var(--field-line); }
 .hero .hero__id a:hover { text-decoration-color: currentColor; }
@@ -66,7 +67,7 @@ html:not(.js) .hero__stage { background: url("../plates/field.svg") center / 22r
 .ground {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding-inline: max(var(--side), calc((100% - 116rem) / 2));
+  padding-inline: var(--side);
 }
 .ground li { display: flex; }
 .hero .ground a {
@@ -107,26 +108,17 @@ html:not(.js) .hero__stage { background: url("../plates/field.svg") center / 22r
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
-  padding: 0 max(var(--side), calc((100% - 116rem) / 2)) var(--space-sm);
+  padding: 0 var(--side) var(--space-sm);
 }
 .hero__close p { font-size: var(--text-sm); line-height: 1.5; color: var(--field-muted); }
 .hero__down { flex: none; display: inline-block; font-weight: 500; white-space: nowrap; padding-block: max(0px, calc((var(--target-min) - 1lh) / 2)); }
 
-/* The bar above shares the name's margin */
-@media (min-width: 52.01rem) {
-  .topbar { max-width: none; padding-inline: max(var(--space-xl), calc((100% - 116rem) / 2)); }
-}
-
-/* Narrow or upright: tall condensed letters, one word to a line, both edge to edge */
+/* Narrow or upright: the name takes the measure, and who he is follows below it */
 @media (max-width: 52rem), (orientation: portrait) and (max-width: 75rem) {
-  .hero { --side: var(--space-md); --band: clamp(3rem, 9svh, 8rem); --between: var(--space-md); }
-  .hero__inner { --cap: clamp(5rem, calc((100svh - 31rem) * 0.62), 31vw); }
-  .name__line text { font-stretch: 75%; }
-  .hero .name .name__line--first { width: 100%; }
-  .hero .name .name__line--last { height: calc(var(--cap) * 0.86); }
-  .hero__inner { grid-template-rows: none; align-content: start; }
-  .hero__stage { grid-area: auto; }
-  .hero__id { grid-area: auto; justify-self: stretch; margin: 0; width: auto; height: auto; display: block; padding: var(--space-sm) var(--side) 0; overflow: visible; background: none; color: var(--field-text); }
+  .hero { --side: var(--space-md); }
+  .hero__inner { --w: min(calc((100vw - 2 * var(--side)) * 0.84), 34rem, 90svh); --below: clamp(1.5rem, 5svh, 4rem); grid-template-rows: minmax(15rem, 1fr) auto auto auto; }
+  .hero__stage { grid-area: auto; min-height: 0; }
+  .hero__id { grid-area: auto; justify-self: stretch; margin: 0; width: auto; height: auto; display: block; padding: var(--space-md) var(--side) 0; background: none; color: var(--field-text); }
   .hero__role { font-size: var(--text-xl); }
   .hero .hero__links { justify-content: flex-start; gap: 0 var(--space-lg); font-size: var(--text-md); }
   .hero .hero__id a { color: var(--field-text); }

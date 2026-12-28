@@ -1,6 +1,6 @@
 # Design rationale
 
-Why the site looks and behaves the way it does. The values themselves (every colour, size and spacing step) live in [`design-system/varun-kambali-portfolio/MASTER.md`](../design-system/varun-kambali-portfolio/MASTER.md) and [`assets/css/tokens.css`](../assets/css/tokens.css); this file records the reasons. Current design: "dot plates" (2026-12-22).
+Why the site looks and behaves the way it does. The values themselves (every colour, size and spacing step) live in [`design-system/varun-kambali-portfolio/MASTER.md`](../design-system/varun-kambali-portfolio/MASTER.md) and [`assets/css/tokens.css`](../assets/css/tokens.css); this file records the reasons. Current design: "dot plates" (2026-12-22), with a new first screen (2026-12-28).
 
 ## Brief and mood
 
@@ -14,7 +14,7 @@ Why the site looks and behaves the way it does. The values themselves (every col
 
 I describe myself as someone who looks for "the pattern that isn't obvious at first glance". There is a well-known picture of exactly that: the colour-vision plate, a disc of dots with a number hidden in it. So the site's numbers surface out of fields of dots.
 
-- **The hero** hides my four main results in one plate. Pick a number below it and the dots rearrange to show it.
+- **The first screen** is a bed of dots with one lamp over it. Move the lamp and the result it stands over lights up. My name is solid, so it casts a shadow.
 - **Each project opens with a picture made of its own facts.** The meal planner has 553 dots, one per recipe, and 479 of them light up because 479 pass every check. The nutrition server has a thali of 107 dots: 41 dishes and 66 ingredients. A dot on a project picture always stands for one real thing.
 - **The skills panel** has one dot per piece of work. Pick a skill and the dots that used it light up.
 - **The footer** plate says hi.
@@ -35,7 +35,7 @@ Colour-vision plates have an obvious risk: some people can't read them. Every nu
 
 - **Anek Latin, expanded and bold,** for my name, section heads and the big figures. It belongs to a type family drawn for Indian scripts by a foundry in India, its wide round letters sit well next to circles, and nothing else on the page is as heavy.
 - **IBM Plex Sans** for everything you read, **Plex Mono** for dates, status words and the printed slip.
-- **The ranks:** name up to 92px, section heads up to 52px, project and role titles 26px, entry titles 21px, body 17px. Before, a section head was 22px and the page read as one grey run; now each part has a clear start.
+- **The ranks:** name in capitals, two columns wide, section heads up to 52px, project and role titles 26px, entry titles 21px, body 17px. Before, a section head was 22px and the page read as one grey run; now each part has a clear start.
 
 ## Layout
 
@@ -52,15 +52,14 @@ Motion shows how something came to be, or answers a press. I went through record
 | What moves | Why |
 |---|---|
 | A plate changes from left to right | You watch the number surface. A split-flap board turns over the same way |
-| The hero shows each of its four numbers once, then rests | A visitor who touches nothing still sees all four |
-| The plate breathes, and dots near the mouse lean away | It feels like something you can touch |
+| The lamp crosses the first screen once, then rests | A visitor who touches nothing still sees what the light does |
+| The lamp follows a mouse, a thumb or the page scrolling | You choose what to light, and the name's shadow moves with it |
 | 46 lit dots become 479 when the meal planner comes into view | The improvement is the story, so you see it happen |
 | The nutrition answer prints out of a slot and stops before the total | The server computes the total; it doesn't guess it |
 | The stages of a system light up in order | It is the order the data moves in |
 | The theme opens as a circle from its button | The change starts where you pressed |
 
-- **Everything that moves by itself for more than five seconds can be stopped** with "Pause motion" under the plate. A press on a number also ends the tour.
-- **Each number holds the plate for 3.5 seconds.** At 6.5 the plate looked stuck, and few people would have stayed for the fourth number. The round still ends after one pass, and a press keeps any number up for as long as you want.
+- **Nothing moves by itself for more than five seconds,** so nothing needs a pause button. The lamp crosses in 2.4 seconds and stops.
 - **With reduced motion on, nothing moves** and every picture is already in its final state. The same is true without JavaScript.
 - **In the profile README** an image can't have a pause button, so its pictures play four times and then rest.
 - **Left out on purpose:** splash screens, sound, custom cursors, tilted text and hovers that push the layout around. They looked good in the recordings and would cost a reader time here.
@@ -98,7 +97,19 @@ Motion shows how something came to be, or answers a press. I went through record
 - **More words than a landing page would have.** This is a resume, and people come here to check details.
 - **32px controls under a mouse.** The skills list is a tool someone scans, and taller rows would push half of it off the screen.
 
+## The first screen, 2026-12-28
+
+The first version hid my results in a round plate beside my name. It read as a colour-blindness test, and the name beside it was plain. I looked at three replacements and kept the one with the lamp.
+
+- **The name was much bigger at first,** two lines from edge to edge. It shouted. It now takes two of the four columns, about a fifth of the area it had, and the light is what you see first.
+- **The gap beside the name is on purpose:** the light falls through it onto the result below.
+- **Checked:** 16 widths from 320 to 2560px, a phone on its side, keyboard, mouse and touch, reduced motion, no JavaScript. 60 frames a second on a laptop, about 30 with the processor slowed four times.
+
 ## Decided against
+
+- **A plate that hides the four results on the first screen:** see above.
+- **A jam of dots behind my name that a press clears:** the closest to how I describe my work, but it depended on a press and was weaker on a phone.
+- **A page that corrects its own vague words:** clear, but the most to read and the least to look at.
 
 - **My name as the hero plate on the site:** the name is already the headline there, and the results are the news.
 - **My name in dots, anywhere:** I drew it for the GitHub profile and the link preview. Each stroke is only two dots wide, so the edges came out ragged and twelve letters took a second look. A name should be read at once. Dots suit two or three big digits; the name is set in type.

@@ -8,6 +8,8 @@
 // The dots are decoration and stand for nothing. With reduced motion the lamp stays at rest.
 const stage = document.querySelector("[data-stage]");
 const canvas = stage?.querySelector("[data-field]");
+// the same condition as in hero.css
+const upright = window.matchMedia("(max-width: 52rem), (orientation: portrait) and (max-width: 75rem)");
 const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const CELL = 2; // css px per cell of the distance map
@@ -49,12 +51,11 @@ function drawName(context, origin) {
     const text = line.querySelector("text");
     const box = line.getBoundingClientRect();
     const view = line.viewBox.baseVal;
-    const narrow = parseFloat(getComputedStyle(text).fontStretch) < 100;
     context.save();
     context.translate(box.left - origin.left, box.bottom - origin.top);
     context.scale(box.width / view.width, box.height / view.height);
     context.translate(-view.x, 0);
-    context.font = `${narrow ? "condensed" : "expanded"} 800 100px "Anek Latin", sans-serif`;
+    context.font = 'expanded 800 100px "Anek Latin", sans-serif';
     context.scale(Number(text.getAttribute("textLength")) / context.measureText(text.textContent).width, 1);
     context.fillText(text.textContent, 0, 0);
     context.restore();
@@ -96,16 +97,19 @@ function field() {
     results.forEach((a, i) => a.classList.toggle("is-lit", i === lit));
   }
 
+  // the middle of the open column between the name and the cream block
+  const gap = () => results[2].offsetLeft + results[2].offsetWidth / 2;
+
   const rest = () => (narrow
     ? { x: width * (0.8 - scrolled * 0.7), y: height * 0.09 + scrolled * height * 0.3 }
-    : { x: width * 0.69, y: height * 0.085 });
+    : { x: gap(), y: height * 0.085 });
 
   function measure() {
     const origin = stage.getBoundingClientRect();
     width = Math.round(stage.clientWidth);
     height = Math.round(stage.clientHeight);
     if (!width || !height) return;
-    narrow = parseFloat(getComputedStyle(stage.querySelector("text")).fontStretch) < 100;
+    narrow = upright.matches;
     // on a narrow screen the way down shares the links' row
     const links = root.querySelector(".hero__links").getBoundingClientRect();
     root.style.setProperty("--down-top", `${Math.round(links.top - root.querySelector(".hero__inner").getBoundingClientRect().top)}px`);
@@ -114,6 +118,7 @@ function field() {
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
+    shown = null;
 
     cols = Math.ceil(width / CELL);
     rows = Math.ceil(height / CELL);
@@ -201,25 +206,38 @@ function field() {
     return seen;
   }
 
+  // Only the dots whose light has changed are painted again: a bed can hold thousands.
+  let shown = null; // where the lamp was last painted
+
   function draw() {
     if (!letters) return;
-    context.clearRect(0, 0, width, height);
+    const size = narrow ? 8 : 11;
     const paths = Array.from({ length: LEVELS }, () => new Path2D());
+    const wipe = new Path2D();
+    const circle = (path, x, y, r) => { path.moveTo(x + r, y); path.arc(x, y, r, 0, Math.PI * 2); };
     const reach = Math.max(width * (narrow ? 0.42 : 0.2), 150);
     for (const dot of dots) {
-      const seen = sight(dot.x, dot.y);
+      const seen = Math.round(sight(dot.x, dot.y) * 8) / 8;
       const near = 1 / (1 + ((dot.x - lamp.x) ** 2 + (dot.y - lamp.y) ** 2) / (reach * reach));
       const light = 0.11 + dot.tone * 0.13 + seen * (0.14 + near * near * 0.34 + near * 0.46);
       const level = Math.max(0, Math.min(LEVELS - 1, Math.round(light * (LEVELS - 1))));
-      const r = dot.r * (0.82 + 0.18 * seen);
-      paths[level].moveTo(dot.x + r, dot.y);
-      paths[level].arc(dot.x, dot.y, r, 0, Math.PI * 2);
+      const state = level * 16 + seen * 8;
+      const uncovered = shown && Math.hypot(dot.x - shown.x, dot.y - shown.y) < dot.r + size + 2;
+      if (dot.state === state && !uncovered) continue;
+      if (dot.state !== undefined) circle(wipe, dot.x, dot.y, dot.r + 0.7);
+      dot.state = state;
+      circle(paths[level], dot.x, dot.y, dot.r * (0.82 + 0.18 * seen));
     }
+    if (shown) circle(wipe, shown.x, shown.y, size + 1);
+    context.globalCompositeOperation = "destination-out";
+    context.fill(wipe);
+    context.globalCompositeOperation = "source-over";
     paths.forEach((path, i) => { context.fillStyle = palette[i]; context.fill(path); });
     context.fillStyle = "#FFF6D6";
     context.beginPath();
-    context.arc(lamp.x, lamp.y, narrow ? 8 : 11, 0, Math.PI * 2);
+    context.arc(lamp.x, lamp.y, size, 0, Math.PI * 2);
     context.fill();
+    shown = { x: lamp.x, y: lamp.y };
     pick();
   }
 
@@ -301,8 +319,5 @@ function field() {
 
 if (canvas) {
   // the letters' shapes must be in before the dots are packed around them
-  Promise.all([
-    document.fonts.load('expanded 800 100px "Anek Latin"'),
-    document.fonts.load('condensed 800 100px "Anek Latin"'),
-  ]).catch(() => {}).then(field);
+  document.fonts.load('expanded 800 100px "Anek Latin"').catch(() => {}).then(field);
 }
