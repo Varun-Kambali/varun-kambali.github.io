@@ -28,14 +28,16 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@125,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,700..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
   <script src="assets/js/theme.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/evidence-map.js" defer></script>
   <script src="assets/js/project-board.js" type="module"></script>
   <script src="assets/js/plates.js" type="module"></script>
+  <script src="assets/js/hero.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,10 +55,17 @@
 
   <header class="hero" id="top">
     <div class="hero__inner">
-      <div class="hero__words">
-        <h1 class="name"><span>Varun</span> <span>Kambali</span></h1>
-        <p class="role-line">AI Engineer in Bengaluru</p>
-        <p class="hero__line">I like getting to the root of things: the bottleneck that is actually causing it, and the pattern that isn’t obvious at first glance.</p>
+      <div class="hero__stage" data-stage>
+        <canvas class="hero__field" data-field aria-hidden="true"></canvas>
+        <h1 class="name">
+          <span class="name__read">Varun Kambali</span>
+          <svg class="name__line name__line--first" viewBox="0.6 -64 397.4 64" preserveAspectRatio="none" aria-hidden="true" data-ink="0.6"><text x="0" y="0" textLength="404.7" lengthAdjust="spacingAndGlyphs">VARUN</text></svg>
+          <svg class="name__line name__line--last" viewBox="6.7 -64 515.4 64" preserveAspectRatio="none" aria-hidden="true" data-ink="6.7"><text x="0" y="0" textLength="528.8" lengthAdjust="spacingAndGlyphs">KAMBALI</text></svg>
+        </h1>
+      </div>
+
+      <div class="hero__id">
+        <p class="hero__role">AI Engineer in Bengaluru</p>
         <ul class="hero__links">
           <li><a href="https://github.com/Varun-Kambali">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/varunkambali">LinkedIn</a></li>
@@ -64,30 +73,17 @@
         </ul>
       </div>
 
-      <div class="hero__plate" data-hero-plate data-src="assets/plates/hero.json">
-        <img class="plate" src="assets/plates/92.svg" width="640" height="640" alt="" fetchpriority="high">
-        <p class="hero__caption" data-plate-caption>A reporting agent for leadership in 20 markets. It checks and repairs its own SQL before running it. <a href="#E1" data-show-line="E1">See this work</a></p>
-        <button type="button" class="link-button hero__motion" data-motion-toggle hidden>Pause motion</button>
-      </div>
+      <ul class="ground" aria-label="Four results from my work">
+        <li><a href="#E1" data-show-line="E1"><strong>92%</strong> <span>execution accuracy on 500+ evaluation questions</span></a></li>
+        <li><a href="#E5" data-show-line="E5"><strong>10M+</strong> <span>screenshots, recordings and files made searchable</span></a></li>
+        <li><a href="#E3" data-show-line="E3"><strong>&lt;5 min</strong> <span>to onboard a tenant, down from 1&#8288;–&#8288;2&nbsp;days</span></a></li>
+        <li><a href="#E6" data-show-line="E6"><strong>2M+</strong> <span>captures a month read, transcribed and tagged</span></a></li>
+      </ul>
 
-      <ol class="finds" data-finds aria-label="Four results from my work. Pick one to see it in the dots.">
-        <li data-plate="92">
-          <div class="find"><strong>92%</strong> <span>execution accuracy on 500+ evaluation questions</span></div>
-          <p class="find__note">A reporting agent for leadership in 20 markets. It checks and repairs its own SQL before running it. <a href="#E1" data-show-line="E1">See this work</a></p>
-        </li>
-        <li data-plate="10m">
-          <div class="find"><strong>10M+</strong> <span>screenshots, recordings and files made searchable</span></div>
-          <p class="find__note">Hybrid search for a screen-capture product, built with the 3 engineers I led. <a href="#E5" data-show-line="E5">See this work</a></p>
-        </li>
-        <li data-plate="5">
-          <div class="find"><strong>&lt;5 min</strong> <span>to onboard a tenant, down from 1&#8288;–&#8288;2&nbsp;days</span></div>
-          <p class="find__note">A multi-tenant RAG platform that verifies its citations before it answers. <a href="#E3" data-show-line="E3">See this work</a></p>
-        </li>
-        <li data-plate="2m">
-          <div class="find"><strong>2M+</strong> <span>captures a month read, transcribed and tagged</span></div>
-          <p class="find__note">The event-driven Gemini pipeline that feeds that search. <a href="#E6" data-show-line="E6">See this work</a></p>
-        </li>
-      </ol>
+      <div class="hero__close">
+        <p>I like getting to the root of things: the bottleneck that is actually causing it, and the pattern that isn’t obvious at first glance.</p>
+        <a class="hero__down" href="#projects">See the work</a>
+      </div>
     </div>
   </header>
 
